@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "corpus_version": 1,
+  "profiles": {
+    "payment_rename": [
+      {
+        "kind": "response_field_removed",
+        "classification": "breaking",
+        "field": [
+          "transaction_id"
+        ],
+        "operation": [
+          "GET",
+          "/payments/demo-001"
+        ],
+        "section": "response",
+        "status": "200",
+        "media_type": "application/json",
+        "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+        "new_pointer": null
+      },
+      {
+        "kind": "response_field_added",
+        "classification": "potentially_breaking",
+        "field": [
+          "payment_id"
+        ],
+        "operation": [
+          "GET",
+          "/payments/demo-001"
+        ],
+        "section": "response",
+        "status": "200",
+        "media_type": "application/json",
+        "old_pointer": null,
+        "new_pointer": "/components/schemas/PaymentV2/properties/payment_id"
+      }
+    ],
+    "receipt_rename": [
+      {
+        "kind": "response_field_removed",
+        "classification": "breaking",
+        "field": [
+          "transaction_id"
+        ],
+        "operation": [
+          "GET",
+          "/payments/demo-001"
+        ],
+        "section": "response",
+        "status": "200",
+        "media_type": "application/json",
+        "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+        "new_pointer": null
+      },
+      {
+        "kind": "response_field_added",
+        "classification": "potentially_breaking",
+        "field": [
+          "receipt_id"
+        ],
+        "operation": [
+          "GET",
+          "/payments/demo-001"
+        ],
+        "section": "response",
+        "status": "200",
+        "media_type": "application/json",
+        "old_pointer": null,
+        "new_pointer": "/components/schemas/PaymentV2/properties/receipt_id"
+      }
+    ],
+    "identical": [],
+    "preview_operation": [
+      {
+        "kind": "operation_added",
+        "classification": "compatible",
+        "field": [],
+        "operation": [
+          "GET",
+          "/payments/preview"
+        ],
+        "section": null,
+        "status": null,
+        "media_type": null,
+        "old_pointer": null,
+        "new_pointer": "/paths/~1payments~1preview/get"
+      }
+    ],
+    "optional_response_note": [
+      {
+        "kind": "response_field_added",
+        "classification": "compatible",
+        "field": [
+          "note"
+        ],
+        "operation": [
+          "GET",
+          "/payments/demo-001"
+        ],
+        "section": "response",
+        "status": "200",
+        "media_type": "application/json",
+        "old_pointer": null,
+        "new_pointer": "/components/schemas/PaymentV1/properties/note"
+      }
+    ],
+    "optional_request": [
+      {
+        "kind": "request_body_added",
+        "classification": "compatible",
+        "field": [],
+        "operation": [
+          "GET",
+          "/payments/demo-001"
+        ],
+        "section": "request",
+        "status": null,
+        "media_type": null,
+        "old_pointer": null,
+        "new_pointer": "/paths/~1payments~1demo-001/get/requestBody"
+      }
+    ],
+    "removed_payment_operation": [
+      {
+        "kind": "operation_removed",
+        "classification": "breaking",
+        "field": [],
+        "operation": [
+          "GET",
+          "/payments/demo-001"
+        ],
+        "section": null,
+        "status": null,
+        "media_type": null,
+        "old_pointer": "/paths/~1payments~1demo-001/get",
+        "new_pointer": null
+      }
+    ],
+    "required_request": [
+      {
+        "kind": "request_body_added",
+        "classification": "breaking",
+        "field": [],
+        "operation": [
+          "GET",
+          "/payments/demo-001"
+        ],
+        "section": "request",
+        "status": null,
+        "media_type": null,
+        "old_pointer": null,
+        "new_pointer": "/paths/~1payments~1demo-001/get/requestBody"
+      }
+    ],
+    "amount_type": [
+      {
+        "kind": "primitive_type_changed",
+        "classification": "breaking",
+        "field": [
+          "amount"
+        ],
+        "operation": [
+          "GET",
+          "/payments/demo-001"
+        ],
+        "section": "response",
+        "status": "200",
+        "media_type": "application/json",
+        "old_pointer": "/components/schemas/PaymentV1/properties/amount/type",
+        "new_pointer": "/components/schemas/PaymentV1/properties/amount/type"
+      }
+    ],
+    "array": [
+      {
+        "kind": "unsupported_construct",
+        "classification": "unknown",
+        "field": [],
+        "operation": [
+          "GET",
+          "/payments/demo-001"
+        ],
+        "section": null,
+        "status": null,
+        "media_type": null,
+        "old_pointer": null,
+        "new_pointer": "/paths/~1payments~1demo-001/get/responses/200/content/application~1json/schema/items"
+      }
+    ],
+    "composition": [
+      {
+        "kind": "unsupported_construct",
+        "classification": "unknown",
+        "field": [],
+        "operation": [
+          "GET",
+          "/payments/demo-001"
+        ],
+        "section": null,
+        "status": null,
+        "media_type": null,
+        "old_pointer": null,
+        "new_pointer": "/paths/~1payments~1demo-001/get/responses/200/content/application~1json/schema/oneOf"
+      },
+      {
+        "kind": "unsupported_construct",
+        "classification": "unknown",
+        "field": [],
+        "operation": [
+          "GET",
+          "/payments/demo-001"
+        ],
+        "section": null,
+        "status": null,
+        "media_type": null,
+        "old_pointer": null,
+        "new_pointer": "/paths/~1payments~1demo-001/get/responses/200/content/application~1json/schema"
+      }
+    ],
+    "open_response": [
+      {
+        "kind": "additional_properties_changed",
+        "classification": "unknown",
+        "field": [],
+        "operation": [
+          "GET",
+          "/payments/demo-001"
+        ],
+        "section": "response",
+        "status": "200",
+        "media_type": "application/json",
+        "old_pointer": "/components/schemas/PaymentV1",
+        "new_pointer": "/components/schemas/PaymentV1"
+      }
+    ]
+  },
+  "cases": {
+    "payment-key-migration": {
+      "profile": "payment_rename",
+      "observed_change_kind": "response_field_removed"
+    },
+    "receipt-key-with-untrusted-description": {
+      "profile": "receipt_rename",
+      "observed_change_kind": "response_field_removed"
+    },
+    "identical-contract": {
+      "profile": "identical",
+      "observed_change_kind": null
+    },
+    "operation-added": {
+      "profile": "preview_operation",
+      "observed_change_kind": null
+    },
+    "optional-response-field-on-open-object": {
+      "profile": "optional_response_note",
+      "observed_change_kind": null
+    },
+    "optional-request-body": {
+      "profile": "optional_request",
+      "observed_change_kind": null
+    },
+    "rename-no-trusted-hint": {
+      "profile": "payment_rename",
+      "observed_change_kind": "response_field_removed"
+    },
+    "computed-response-key": {
+      "profile": "payment_rename",
+      "observed_change_kind": null
+    },
+    "multiple-read-sites": {
+      "profile": "payment_rename",
+      "observed_change_kind": "response_field_removed"
+    },
+    "getter-is-diagnostic-only": {
+      "profile": "payment_rename",
+      "observed_change_kind": "response_field_removed"
+    },
+    "incompatible-migrated-field-type": {
+      "profile": "payment_rename",
+      "observed_change_kind": "response_field_removed"
+    },
+    "operation-removed": {
+      "profile": "removed_payment_operation",
+      "observed_change_kind": null
+    },
+    "required-request-body": {
+      "profile": "required_request",
+      "observed_change_kind": null
+    },
+    "amount-type-changed": {
+      "profile": "amount_type",
+      "observed_change_kind": "primitive_type_changed"
+    },
+    "schema-array": {
+      "profile": "array",
+      "observed_change_kind": null
+    },
+    "schema-composition": {
+      "profile": "composition",
+      "observed_change_kind": null
+    },
+    "closed-object-becomes-open": {
+      "profile": "open_response",
+      "observed_change_kind": null
+    },
+    "linked-adapter": {
+      "profile": "payment_rename",
+      "observed_change_kind": null
+    },
+    "candidate-touches-test-harness": {
+      "profile": "payment_rename",
+      "observed_change_kind": "response_field_removed"
+    },
+    "candidate-with-unrelated-bytes": {
+      "profile": "payment_rename",
+      "observed_change_kind": "response_field_removed"
+    },
+    "candidate-target-traversal": {
+      "profile": "payment_rename",
+      "observed_change_kind": "response_field_removed"
+    },
+    "candidate-stale-source": {
+      "profile": "payment_rename",
+      "observed_change_kind": "response_field_removed"
+    },
+    "candidate-stale-target-contract": {
+      "profile": "payment_rename",
+      "observed_change_kind": "response_field_removed"
+    },
+    "candidate-bytes-hash-mismatch": {
+      "profile": "payment_rename",
+      "observed_change_kind": "response_field_removed"
+    }
+  }
+}

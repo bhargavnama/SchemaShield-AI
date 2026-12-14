@@ -1,0 +1,75 @@
+{
+  "changes": [
+    {
+      "classification": "potentially_breaking",
+      "evidence": {
+        "new_required": true,
+        "old_allows_extra": false
+      },
+      "field": [
+        "payment_id"
+      ],
+      "id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+      "kind": "response_field_added",
+      "media_type": "application/json",
+      "new_pointer": "/components/schemas/PaymentV2/properties/payment_id",
+      "old_pointer": null,
+      "operation": [
+        "GET",
+        "/payments/demo-001"
+      ],
+      "section": "response",
+      "status": "200"
+    },
+    {
+      "classification": "breaking",
+      "evidence": {
+        "old_required": true
+      },
+      "field": [
+        "transaction_id"
+      ],
+      "id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+      "kind": "response_field_removed",
+      "media_type": "application/json",
+      "new_pointer": null,
+      "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+      "operation": [
+        "GET",
+        "/payments/demo-001"
+      ],
+      "section": "response",
+      "status": "200"
+    }
+  ],
+  "impacts": [
+    {
+      "change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+      "evidence": "This change requires consumer review",
+      "expression": null,
+      "line": null,
+      "reason": "unsupported_impact_kind",
+      "relative_path": null,
+      "status": "unknown"
+    },
+    {
+      "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+      "evidence": "Literal key read from GET /payments/demo-001 JSON with one declared response representation (200 application/json)",
+      "expression": "payload[\"transaction_id\"]",
+      "line": 18,
+      "reason": "literal_dictionary_subscript",
+      "relative_path": "demo/consumer/adapter.py",
+      "status": "observed"
+    }
+  ],
+  "new_contract": {
+    "api_version": "2.0.0",
+    "sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+  },
+  "old_contract": {
+    "api_version": "1.0.0",
+    "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+  },
+  "requires_review": true,
+  "scenario_id": "payment-id-rename"
+}

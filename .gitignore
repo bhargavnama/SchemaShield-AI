@@ -1,0 +1,17 @@
+/.venv/
+/.schemashield/
+/.uv-cache/
+/.env
+/.env.*
+!/.env.example
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+/htmlcov/
+/build/
+/dist/
+.DS_Store

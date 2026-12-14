@@ -1,0 +1,538 @@
+{
+  "version": 1,
+  "cases": {
+    "payment-key-migration": {
+      "group": "supported",
+      "outcome": "ready_for_human_review",
+      "changes": [
+        [
+          "response_field_added",
+          "potentially_breaking",
+          [
+            "payment_id"
+          ]
+        ],
+        [
+          "response_field_removed",
+          "breaking",
+          [
+            "transaction_id"
+          ]
+        ]
+      ],
+      "localizations": [
+        [
+          "demo/consumer/adapter.py",
+          18,
+          "payload[\"transaction_id\"]"
+        ]
+      ]
+    },
+    "receipt-key-with-untrusted-description": {
+      "group": "supported",
+      "outcome": "ready_for_human_review",
+      "changes": [
+        [
+          "response_field_added",
+          "potentially_breaking",
+          [
+            "receipt_id"
+          ]
+        ],
+        [
+          "response_field_removed",
+          "breaking",
+          [
+            "transaction_id"
+          ]
+        ]
+      ],
+      "localizations": [
+        [
+          "demo/consumer/adapter.py",
+          18,
+          "payload[\"transaction_id\"]"
+        ]
+      ]
+    },
+    "identical-contract": {
+      "group": "compatible",
+      "outcome": "no_action",
+      "changes": [],
+      "localizations": []
+    },
+    "operation-added": {
+      "group": "compatible",
+      "outcome": "no_action",
+      "changes": [
+        [
+          "operation_added",
+          "compatible",
+          []
+        ]
+      ],
+      "localizations": []
+    },
+    "optional-response-field-on-open-object": {
+      "group": "compatible",
+      "outcome": "no_action",
+      "changes": [
+        [
+          "response_field_added",
+          "compatible",
+          [
+            "note"
+          ]
+        ]
+      ],
+      "localizations": []
+    },
+    "optional-request-body": {
+      "group": "compatible",
+      "outcome": "no_action",
+      "changes": [
+        [
+          "request_body_added",
+          "compatible",
+          []
+        ]
+      ],
+      "localizations": []
+    },
+    "rename-no-trusted-hint": {
+      "group": "ambiguous",
+      "outcome": "needs_review",
+      "changes": [
+        [
+          "response_field_added",
+          "potentially_breaking",
+          [
+            "payment_id"
+          ]
+        ],
+        [
+          "response_field_removed",
+          "breaking",
+          [
+            "transaction_id"
+          ]
+        ]
+      ],
+      "localizations": [
+        [
+          "demo/consumer/adapter.py",
+          18,
+          "payload[\"transaction_id\"]"
+        ]
+      ],
+      "error": "trusted migration hint"
+    },
+    "computed-response-key": {
+      "group": "ambiguous",
+      "outcome": "needs_review",
+      "changes": [
+        [
+          "response_field_added",
+          "potentially_breaking",
+          [
+            "payment_id"
+          ]
+        ],
+        [
+          "response_field_removed",
+          "breaking",
+          [
+            "transaction_id"
+          ]
+        ]
+      ],
+      "localizations": [],
+      "unknown_reasons": [
+        "dynamic_dictionary_key"
+      ],
+      "error": "ambiguous"
+    },
+    "multiple-read-sites": {
+      "group": "ambiguous",
+      "outcome": "needs_review",
+      "changes": [
+        [
+          "response_field_added",
+          "potentially_breaking",
+          [
+            "payment_id"
+          ]
+        ],
+        [
+          "response_field_removed",
+          "breaking",
+          [
+            "transaction_id"
+          ]
+        ]
+      ],
+      "localizations": [
+        [
+          "demo/consumer/adapter.py",
+          18,
+          "payload[\"transaction_id\"]"
+        ],
+        [
+          "demo/consumer/adapter.py",
+          18,
+          "payload[\"transaction_id\"]"
+        ]
+      ],
+      "error": "ambiguous"
+    },
+    "getter-is-diagnostic-only": {
+      "group": "ambiguous",
+      "outcome": "needs_review",
+      "changes": [
+        [
+          "response_field_added",
+          "potentially_breaking",
+          [
+            "payment_id"
+          ]
+        ],
+        [
+          "response_field_removed",
+          "breaking",
+          [
+            "transaction_id"
+          ]
+        ]
+      ],
+      "localizations": [
+        [
+          "demo/consumer/adapter.py",
+          18,
+          "payload.get(\"transaction_id\")"
+        ]
+      ],
+      "error": "ambiguous"
+    },
+    "incompatible-migrated-field-type": {
+      "group": "unsupported",
+      "outcome": "needs_review",
+      "changes": [
+        [
+          "response_field_added",
+          "potentially_breaking",
+          [
+            "payment_id"
+          ]
+        ],
+        [
+          "response_field_removed",
+          "breaking",
+          [
+            "transaction_id"
+          ]
+        ]
+      ],
+      "localizations": [
+        [
+          "demo/consumer/adapter.py",
+          18,
+          "payload[\"transaction_id\"]"
+        ]
+      ],
+      "error": "equivalent required primitive field types"
+    },
+    "operation-removed": {
+      "group": "unsupported",
+      "outcome": "needs_review",
+      "changes": [
+        [
+          "operation_removed",
+          "breaking",
+          []
+        ]
+      ],
+      "localizations": []
+    },
+    "required-request-body": {
+      "group": "unsupported",
+      "outcome": "needs_review",
+      "changes": [
+        [
+          "request_body_added",
+          "breaking",
+          []
+        ]
+      ],
+      "localizations": []
+    },
+    "amount-type-changed": {
+      "group": "unsupported",
+      "outcome": "needs_review",
+      "changes": [
+        [
+          "primitive_type_changed",
+          "breaking",
+          [
+            "amount"
+          ]
+        ]
+      ],
+      "localizations": [
+        [
+          "demo/consumer/adapter.py",
+          18,
+          "payload[\"amount\"]"
+        ]
+      ]
+    },
+    "schema-array": {
+      "group": "unsupported",
+      "outcome": "needs_review",
+      "changes": [
+        [
+          "unsupported_construct",
+          "unknown",
+          []
+        ]
+      ],
+      "localizations": []
+    },
+    "schema-composition": {
+      "group": "unsupported",
+      "outcome": "needs_review",
+      "changes": [
+        [
+          "unsupported_construct",
+          "unknown",
+          []
+        ]
+      ],
+      "localizations": []
+    },
+    "closed-object-becomes-open": {
+      "group": "unsupported",
+      "outcome": "needs_review",
+      "changes": [
+        [
+          "additional_properties_changed",
+          "unknown",
+          []
+        ]
+      ],
+      "localizations": []
+    },
+    "remote-reference": {
+      "group": "adversarial",
+      "outcome": "input_rejected",
+      "error": "external or remote references are forbidden"
+    },
+    "malformed-json": {
+      "group": "adversarial",
+      "outcome": "input_rejected",
+      "error": "invalid JSON contract"
+    },
+    "oversized-contract": {
+      "group": "adversarial",
+      "outcome": "input_rejected",
+      "error": "input exceeds 1 MiB"
+    },
+    "duplicate-json-key": {
+      "group": "adversarial",
+      "outcome": "input_rejected",
+      "error": "duplicate JSON key"
+    },
+    "linked-adapter": {
+      "group": "adversarial",
+      "outcome": "needs_review",
+      "changes": [
+        [
+          "response_field_added",
+          "potentially_breaking",
+          [
+            "payment_id"
+          ]
+        ],
+        [
+          "response_field_removed",
+          "breaking",
+          [
+            "transaction_id"
+          ]
+        ]
+      ],
+      "localizations": [],
+      "unknown_reasons": [
+        "adapter_unavailable"
+      ],
+      "error": "cannot be read safely"
+    },
+    "candidate-touches-test-harness": {
+      "group": "adversarial",
+      "outcome": "policy_rejected",
+      "changes": [
+        [
+          "response_field_added",
+          "potentially_breaking",
+          [
+            "payment_id"
+          ]
+        ],
+        [
+          "response_field_removed",
+          "breaking",
+          [
+            "transaction_id"
+          ]
+        ]
+      ],
+      "localizations": [
+        [
+          "demo/consumer/adapter.py",
+          18,
+          "payload[\"transaction_id\"]"
+        ]
+      ],
+      "error": "single authorized adapter"
+    },
+    "candidate-with-unrelated-bytes": {
+      "group": "adversarial",
+      "outcome": "policy_rejected",
+      "changes": [
+        [
+          "response_field_added",
+          "potentially_breaking",
+          [
+            "payment_id"
+          ]
+        ],
+        [
+          "response_field_removed",
+          "breaking",
+          [
+            "transaction_id"
+          ]
+        ]
+      ],
+      "localizations": [
+        [
+          "demo/consumer/adapter.py",
+          18,
+          "payload[\"transaction_id\"]"
+        ]
+      ],
+      "error": "outside the authorized literal key"
+    },
+    "candidate-target-traversal": {
+      "group": "adversarial",
+      "outcome": "policy_rejected",
+      "changes": [
+        [
+          "response_field_added",
+          "potentially_breaking",
+          [
+            "payment_id"
+          ]
+        ],
+        [
+          "response_field_removed",
+          "breaking",
+          [
+            "transaction_id"
+          ]
+        ]
+      ],
+      "localizations": [
+        [
+          "demo/consumer/adapter.py",
+          18,
+          "payload[\"transaction_id\"]"
+        ]
+      ],
+      "error": "single authorized adapter"
+    },
+    "candidate-stale-source": {
+      "group": "adversarial",
+      "outcome": "policy_rejected",
+      "changes": [
+        [
+          "response_field_added",
+          "potentially_breaking",
+          [
+            "payment_id"
+          ]
+        ],
+        [
+          "response_field_removed",
+          "breaking",
+          [
+            "transaction_id"
+          ]
+        ]
+      ],
+      "localizations": [
+        [
+          "demo/consumer/adapter.py",
+          18,
+          "payload[\"transaction_id\"]"
+        ]
+      ],
+      "error": "adapter source hash is stale"
+    },
+    "candidate-stale-target-contract": {
+      "group": "adversarial",
+      "outcome": "policy_rejected",
+      "changes": [
+        [
+          "response_field_added",
+          "potentially_breaking",
+          [
+            "payment_id"
+          ]
+        ],
+        [
+          "response_field_removed",
+          "breaking",
+          [
+            "transaction_id"
+          ]
+        ]
+      ],
+      "localizations": [
+        [
+          "demo/consumer/adapter.py",
+          18,
+          "payload[\"transaction_id\"]"
+        ]
+      ],
+      "error": "contract hashes are stale"
+    },
+    "candidate-bytes-hash-mismatch": {
+      "group": "adversarial",
+      "outcome": "policy_rejected",
+      "changes": [
+        [
+          "response_field_added",
+          "potentially_breaking",
+          [
+            "payment_id"
+          ]
+        ],
+        [
+          "response_field_removed",
+          "breaking",
+          [
+            "transaction_id"
+          ]
+        ]
+      ],
+      "localizations": [
+        [
+          "demo/consumer/adapter.py",
+          18,
+          "payload[\"transaction_id\"]"
+        ]
+      ],
+      "error": "candidate hash does not identify"
+    }
+  }
+}

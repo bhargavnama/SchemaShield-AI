@@ -1,0 +1,50 @@
+{
+  "components": {
+    "schemas": {
+      "PaymentV1": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "transaction_id": {
+            "title": "Transaction Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "transaction_id",
+          "amount"
+        ],
+        "title": "PaymentV1",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Synthetic Payments Provider",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/payments/demo-001": {
+      "get": {
+        "operationId": "get_demo_payment",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentV1"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Demo Payment"
+      }
+    }
+  }
+}

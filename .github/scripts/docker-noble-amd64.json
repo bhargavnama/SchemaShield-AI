@@ -1,0 +1,26 @@
+{
+  "containerd.io": {
+    "Version": "2.4.3-1~ubuntu.24.04~noble",
+    "Filename": "dists/noble/pool/stable/amd64/containerd.io_2.4.3-1~ubuntu.24.04~noble_amd64.deb",
+    "SHA256": "ae3acbe649ceb2bb957d4267a6bc685e40f601370d7aff06d82af340b57ab044",
+    "Size": "23317532"
+  },
+  "docker-buildx-plugin": {
+    "Version": "0.39.1-1~ubuntu.24.04~noble",
+    "Filename": "dists/noble/pool/stable/amd64/docker-buildx-plugin_0.39.1-1~ubuntu.24.04~noble_amd64.deb",
+    "SHA256": "a9ecd4ab59dbd52f395d07712a840bc7d145c5f8bec4880d5531e0443aeceba5",
+    "Size": "18004148"
+  },
+  "docker-ce-cli": {
+    "Version": "5:29.10.2-1~ubuntu.24.04~noble",
+    "Filename": "dists/noble/pool/stable/amd64/docker-ce-cli_29.10.2-1~ubuntu.24.04~noble_amd64.deb",
+    "SHA256": "343ce3454629bf143d9a5f7adf0ada035e0cedfd77fd27c84fa0365fcfac4ff8",
+    "Size": "8623580"
+  },
+  "docker-ce": {
+    "Version": "5:29.10.2-1~ubuntu.24.04~noble",
+    "Filename": "dists/noble/pool/stable/amd64/docker-ce_29.10.2-1~ubuntu.24.04~noble_amd64.deb",
+    "SHA256": "bb6a19b365f9ee2dd41f1498ae097c89b81bbaab32c0823567b9bd4e7ea15ace",
+    "Size": "25002864"
+  }
+}

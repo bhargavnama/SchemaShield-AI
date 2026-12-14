@@ -1,0 +1,267 @@
+name: SchemaShield checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Set the Playwright browser cache path
+        run: |
+          printf 'PLAYWRIGHT_BROWSERS_PATH=%s/schemashield-browsers\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12.16'
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: '0.13.15'
+          checksum: '0bfe1e1319fcf977189b2cae1e39de6525f9412714a580b5c6d209d03e7dceab'
+          download-from-astral-mirror: false
+          enable-cache: false
+      - name: Install and check locked dependencies
+        run: |
+          mkdir "$RUNNER_TEMP/schemashield-evidence"
+          uv sync --locked --extra dev --extra browser --python 3.12.16 --no-python-downloads --no-cache
+          uv lock --check --offline --no-python-downloads --no-cache
+          uv sync --check --offline --locked --extra dev --extra browser --python 3.12.16 --no-python-downloads --no-cache
+          uv pip check --python .venv/bin/python --offline --no-cache
+      - name: Provision and verify the hosted Docker runtime
+        timeout-minutes: 7
+        run: .venv/bin/python .github/scripts/hosted_docker.py
+      - name: Lint and compare the M2 diagnostic snapshot
+        run: |
+          .venv/bin/python -m ruff check .
+          .venv/bin/python -m ruff format --check .
+          node --check src/schemashield/dashboard_assets/dashboard.js
+          .venv/bin/python -m schemashield.cli analyze payment-id-rename | diff -u docs/m2-demo.json -
+      - name: Run default pytest suite
+        run: .venv/bin/python -m pytest -q -rs --junitxml="$RUNNER_TEMP/default-tests.xml"
+      - name: Run diagnostics-only benchmark
+        run: |
+          .venv/bin/python -m schemashield.cli benchmark --diagnostics-only > "$RUNNER_TEMP/diagnostics.json"
+          mv "$RUNNER_TEMP/diagnostics.json" "$RUNNER_TEMP/schemashield-evidence/diagnostics.json"
+      - name: Build trusted validation images
+        run: |
+          /usr/bin/docker --context default buildx build --builder default --platform linux/amd64 --load --provenance=false --file Dockerfile.validation --tag schemashield-validation:m3 .
+          holdout=$(.venv/bin/python -m schemashield.cli prepare-benchmark-holdout)
+          /usr/bin/docker --context default buildx build --builder default --platform linux/amd64 --load --provenance=false --file "$holdout/Dockerfile.validation" --tag schemashield-validation:m6-holdout "$holdout"
+          .venv/bin/python - "$holdout" <<'PY' > "$RUNNER_TEMP/schemashield-evidence/validation-images.json"
+          import json
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          from schemashield._validation_bundle import bundle_sha256
+
+          docker = ["/usr/bin/docker", "--host", "unix:///var/run/docker.sock"]
+
+          def inventory(image, executable, *args):
+              return subprocess.check_output([
+                  *docker, "run", "--rm", "--pull=never", "--network=none", "--read-only",
+                  "--label=org.schemashield.ci=inventory",
+                  "--cap-drop=ALL", "--security-opt=no-new-privileges", "--user=65532:65532",
+                  "--entrypoint", executable, image, *args,
+              ], text=True, timeout=30).strip()
+
+          images = {}
+          for tag, root in (("m3", Path.cwd()), ("m6-holdout", Path(sys.argv[1]))):
+              inspected = json.loads(subprocess.check_output([
+                  *docker, "image", "inspect", f"schemashield-validation:{tag}",
+              ], timeout=15))[0]
+              if (inspected["Os"], inspected["Architecture"]) != ("linux", "amd64"):
+                  raise SystemExit(f"Unexpected platform for {tag}")
+              image = inspected["Id"]
+              packages = inventory(
+                  image, "/usr/bin/dpkg-query", "-W", "-f",
+                  "${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n",
+              )
+              python = inventory(image, "/opt/validation/bin/python", "-IB", "-c", """
+          import json, platform, sqlite3, ssl
+          from importlib.metadata import distributions
+          print(json.dumps({
+              'version': platform.python_version(),
+              'openssl': ssl.OPENSSL_VERSION,
+              'sqlite': sqlite3.sqlite_version,
+              'distributions': dict(sorted((d.metadata['Name'], d.version) for d in distributions())),
+          }))
+          """)
+              embedded_bundle = inventory(image, "/opt/validation/bin/python", "-IB", "-c", """
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, "/trusted/src")
+          from schemashield._validation_bundle import bundle_sha256
+          print(bundle_sha256(Path("/trusted")))
+          """)
+              if embedded_bundle != bundle_sha256(root):
+                  raise SystemExit(f"Image and workspace bundle mismatch for {tag}")
+              images[tag] = {
+                  "image_id": image,
+                  "platform": f"{inspected['Os']}/{inspected['Architecture']}",
+                  "test_bundle_sha256": embedded_bundle,
+                  "uv": inventory(image, "/usr/local/bin/uv", "--version"),
+                  "python": json.loads(python),
+                  "debian_package_columns": ["binary", "version", "source", "source_version"],
+                  "debian_packages": [line.split("\t") for line in packages.splitlines()],
+              }
+          print(json.dumps(images, indent=2))
+          PY
+      - name: Install Chromium and runner libraries
+        run: .venv/bin/python -m playwright install --with-deps --only-shell chromium
+      - name: Configure the Chromium AppArmor profile
+        run: |
+          test "$(id -u)" -ne 0
+          test "$(cat /sys/module/apparmor/parameters/enabled)" = Y
+          for setting in kernel/apparmor_restrict_unprivileged_userns kernel/unprivileged_userns_clone user/max_user_namespaces; do
+            if [[ -r "/proc/sys/$setting" ]]; then
+              printf '%s=%s\n' "$setting" "$(cat "/proc/sys/$setting")"
+            fi
+          done
+
+          shopt -s nullglob
+          revisions=("$PLAYWRIGHT_BROWSERS_PATH"/chromium_headless_shell-*)
+          test "${#revisions[@]}" -eq 1
+          revision=${revisions[0]##*/}
+          [[ "$revision" =~ ^chromium_headless_shell-[0-9]+$ ]]
+          browser_root=/opt/schemashield-ci-playwright
+          chromium="$browser_root/$revision/chrome-headless-shell-linux64/chrome-headless-shell"
+          test ! -e "$browser_root"
+          test ! -L "$browser_root"
+          sudo -n install -d -o root -g root -m 0755 "$browser_root"
+          sudo -n cp -R -- "${revisions[0]}" "$browser_root/"
+          sudo -n chmod -R go-w "$browser_root"
+          symlink=$(find "$browser_root/$revision" -type l -print -quit)
+          test -z "$symlink"
+          test -x "$chromium"
+          test "$(stat -c '%u' "$chromium")" = 0
+          test ! -w "$chromium"
+
+          profile="$browser_root/schemashield-chromium.apparmor"
+          sudo -n tee "$profile" >/dev/null <<EOF
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile schemashield-ci-chromium "$chromium" flags=(unconfined) {
+            userns,
+          }
+          EOF
+          sudo -n apparmor_parser -r "$profile"
+          sudo -n grep -F 'schemashield-ci-chromium (' /sys/kernel/security/apparmor/profiles
+          printf 'PLAYWRIGHT_BROWSERS_PATH=%s\nSCHEMASHIELD_CI_CHROMIUM=%s\n' \
+            "$browser_root" "$chromium" >> "$GITHUB_ENV"
+      - name: Verify sandboxed Chromium startup
+        timeout-minutes: 2
+        run: |
+          .venv/bin/python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          from playwright.sync_api import sync_playwright
+
+          uid = os.geteuid()
+          assert uid != 0, "Chromium must run as a non-root user"
+          expected = Path(os.environ["SCHEMASHIELD_CI_CHROMIUM"])
+          with sync_playwright() as playwright:
+              browser = playwright.chromium.launch(chromium_sandbox=True, timeout=15000)
+              session = browser.new_browser_cdp_session()
+              assert browser.new_page().evaluate("6 * 7") == 42
+              processes = session.send("SystemInfo.getProcessInfo")["processInfo"]
+              browser_pid = next(p["id"] for p in processes if p["type"] == "browser")
+              browser_proc = Path(f"/proc/{browser_pid}")
+              arguments = (browser_proc / "cmdline").read_bytes().split(b"\0")
+              assert (browser_proc / "exe").resolve(strict=True) == expected, (
+                  "Unexpected Chromium binary"
+              )
+              disabled_flags = {
+                  b"--no-sandbox", b"--disable-namespace-sandbox", b"--disable-seccomp-filter-sandbox",
+              }
+              assert disabled_flags.isdisjoint(arguments), "Chromium sandbox disabled"
+              label = (browser_proc / "attr/current").read_text().split()[0]
+              assert label == "schemashield-ci-chromium", "Chromium missed the AppArmor profile"
+              renderers = [p["id"] for p in processes if p["type"] == "renderer"]
+              assert renderers, "Chromium did not report a renderer"
+              for pid in renderers:
+                  status = Path(f"/proc/{pid}/status").read_text().splitlines()
+                  assert any(line.split() == ["Seccomp:", "2"] for line in status), (
+                      "Renderer is missing a seccomp filter"
+                  )
+              print(f"Chromium {browser.version} at {expected}, uid={uid}, AppArmor={label}")
+              print(f"Sandboxed startup passed; seccomp filter active in {len(renderers)} renderer(s)")
+              target = Path(os.environ["RUNNER_TEMP"]) / "schemashield-evidence/environment.json"
+              evidence = json.loads(target.read_text())
+              evidence["chromium"] = {
+                  "version": browser.version,
+                  "revision": expected.parent.parent.name,
+                  "nonroot": True,
+                  "apparmor_profile": label,
+                  "seccomp_renderers": len(renderers),
+              }
+              target.write_text(json.dumps(evidence, indent=2) + "\n")
+              browser.close()
+          PY
+      - name: Run Docker and Chromium opt-in tests
+        env:
+          SCHEMASHIELD_REAL_DOCKER: '1'
+          SCHEMASHIELD_BROWSER: '1'
+        run: .venv/bin/python -m pytest -q -rs tests/e2e --junitxml="$RUNNER_TEMP/opt-in-tests.xml"
+      - name: Run deterministic Docker benchmark
+        run: |
+          .venv/bin/python -m schemashield.cli benchmark > "$RUNNER_TEMP/deterministic.json"
+          mv "$RUNNER_TEMP/deterministic.json" "$RUNNER_TEMP/schemashield-evidence/deterministic.json"
+      - name: Check validation and builder cleanup
+        if: always()
+        run: |
+          docker=(/usr/bin/docker --host unix:///var/run/docker.sock)
+          for filter in name=schemashield-m3- name=buildx_buildkit_ label=org.schemashield.ci=inventory; do
+            remaining=$("${docker[@]}" container ls --all --filter "$filter" --format '{{.Names}}')
+            test -z "$remaining"
+          done
+          remaining=$("${docker[@]}" volume ls --filter name=buildx_buildkit_ --format '{{.Name}}')
+          test -z "$remaining"
+      - name: Summarize tests without traces or captured output
+        if: always()
+        run: |
+          .venv/bin/python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          temp = Path(os.environ["RUNNER_TEMP"])
+          counts = {}
+          for mode in ("default", "opt-in"):
+              junit = temp / f"{mode}-tests.xml"
+              if junit.is_file():
+                  suite = ElementTree.parse(junit).getroot().find("testsuite")
+                  counts[mode] = {key: int(suite.attrib[key]) for key in (
+                      "tests", "failures", "errors", "skipped",
+                  )}
+          summary = temp / "schemashield-evidence" / "tests.json"
+          summary.write_text(json.dumps(counts, indent=2) + "\n")
+          if "opt-in" in counts and counts["opt-in"]["skipped"]:
+              raise SystemExit("The Docker and Chromium opt-in suite must run without skips")
+          PY
+      - name: Retain fixture evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: schemashield-linux-evidence
+          path: |
+            ${{ runner.temp }}/schemashield-evidence/environment.json
+            ${{ runner.temp }}/schemashield-evidence/tests.json
+            ${{ runner.temp }}/schemashield-evidence/diagnostics.json
+            ${{ runner.temp }}/schemashield-evidence/deterministic.json
+            ${{ runner.temp }}/schemashield-evidence/validation-images.json
+          if-no-files-found: error
+          retention-days: 14

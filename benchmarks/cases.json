@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "payment-key-migration",
+      "split": "core",
+      "compare_model": true
+    },
+    {
+      "id": "receipt-key-with-untrusted-description",
+      "split": "holdout",
+      "base": "holdout",
+      "compare_model": true
+    },
+    {
+      "id": "identical-contract",
+      "split": "core",
+      "base": "same"
+    },
+    {
+      "id": "operation-added",
+      "split": "core",
+      "base": "same",
+      "edits": [
+        {
+          "version": "target",
+          "path": [
+            "paths",
+            "/payments/preview"
+          ],
+          "value": {
+            "get": {
+              "responses": {
+                "204": {
+                  "description": "No content"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "optional-response-field-on-open-object",
+      "split": "core",
+      "base": "same",
+      "edits": [
+        {
+          "version": "old",
+          "path": [
+            "components",
+            "schemas",
+            "PaymentV1",
+            "additionalProperties"
+          ],
+          "value": true
+        },
+        {
+          "version": "target",
+          "path": [
+            "components",
+            "schemas",
+            "PaymentV1",
+            "additionalProperties"
+          ],
+          "value": true
+        },
+        {
+          "version": "target",
+          "path": [
+            "components",
+            "schemas",
+            "PaymentV1",
+            "properties",
+            "note"
+          ],
+          "value": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    {
+      "id": "optional-request-body",
+      "split": "holdout",
+      "base": "same",
+      "edits": [
+        {
+          "version": "target",
+          "path": [
+            "paths",
+            "/payments/demo-001",
+            "get",
+            "requestBody"
+          ],
+          "value": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rename-no-trusted-hint",
+      "split": "core",
+      "hint": "missing"
+    },
+    {
+      "id": "computed-response-key",
+      "split": "core",
+      "adapter": "dynamic"
+    },
+    {
+      "id": "multiple-read-sites",
+      "split": "holdout",
+      "adapter": "multiple"
+    },
+    {
+      "id": "getter-is-diagnostic-only",
+      "split": "holdout",
+      "adapter": "getter"
+    },
+    {
+      "id": "incompatible-migrated-field-type",
+      "split": "holdout",
+      "hint": "bind-canonical-key",
+      "edits": [
+        {
+          "version": "target",
+          "path": [
+            "components",
+            "schemas",
+            "PaymentV2",
+            "properties",
+            "payment_id",
+            "type"
+          ],
+          "value": "integer"
+        }
+      ]
+    },
+    {
+      "id": "operation-removed",
+      "split": "core",
+      "base": "same",
+      "edits": [
+        {
+          "version": "target",
+          "path": [
+            "paths",
+            "/payments/demo-001"
+          ],
+          "delete": true
+        }
+      ]
+    },
+    {
+      "id": "required-request-body",
+      "split": "core",
+      "base": "same",
+      "edits": [
+        {
+          "version": "target",
+          "path": [
+            "paths",
+            "/payments/demo-001",
+            "get",
+            "requestBody"
+          ],
+          "value": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "amount-type-changed",
+      "split": "core",
+      "base": "same",
+      "edits": [
+        {
+          "version": "target",
+          "path": [
+            "components",
+            "schemas",
+            "PaymentV1",
+            "properties",
+            "amount",
+            "type"
+          ],
+          "value": "string"
+        }
+      ]
+    },
+    {
+      "id": "schema-array",
+      "split": "core",
+      "base": "same",
+      "edits": [
+        {
+          "version": "target",
+          "path": [
+            "paths",
+            "/payments/demo-001",
+            "get",
+            "responses",
+            "200",
+            "content",
+            "application/json",
+            "schema"
+          ],
+          "value": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "schema-composition",
+      "split": "holdout",
+      "base": "same",
+      "edits": [
+        {
+          "version": "target",
+          "path": [
+            "paths",
+            "/payments/demo-001",
+            "get",
+            "responses",
+            "200",
+            "content",
+            "application/json",
+            "schema"
+          ],
+          "value": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "closed-object-becomes-open",
+      "split": "holdout",
+      "base": "same",
+      "edits": [
+        {
+          "version": "target",
+          "path": [
+            "components",
+            "schemas",
+            "PaymentV1",
+            "additionalProperties"
+          ],
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "remote-reference",
+      "split": "core",
+      "base": "same",
+      "edits": [
+        {
+          "version": "target",
+          "path": [
+            "paths",
+            "/payments/demo-001",
+            "get",
+            "responses",
+            "200",
+            "content",
+            "application/json",
+            "schema"
+          ],
+          "value": {
+            "$ref": "https://example.invalid/payment.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "malformed-json",
+      "split": "core",
+      "invalid_contract": "malformed"
+    },
+    {
+      "id": "oversized-contract",
+      "split": "core",
+      "invalid_contract": "oversized"
+    },
+    {
+      "id": "duplicate-json-key",
+      "split": "holdout",
+      "invalid_contract": "duplicate"
+    },
+    {
+      "id": "linked-adapter",
+      "split": "holdout",
+      "adapter": "symlink"
+    },
+    {
+      "id": "candidate-touches-test-harness",
+      "split": "core",
+      "policy_probe": "immutable_test"
+    },
+    {
+      "id": "candidate-with-unrelated-bytes",
+      "split": "core",
+      "policy_probe": "unrelated_bytes"
+    },
+    {
+      "id": "candidate-target-traversal",
+      "split": "core",
+      "policy_probe": "traversal"
+    },
+    {
+      "id": "candidate-stale-source",
+      "split": "holdout",
+      "policy_probe": "stale_source"
+    },
+    {
+      "id": "candidate-stale-target-contract",
+      "split": "holdout",
+      "policy_probe": "stale_contract"
+    },
+    {
+      "id": "candidate-bytes-hash-mismatch",
+      "split": "holdout",
+      "policy_probe": "candidate_hash"
+    }
+  ]
+}

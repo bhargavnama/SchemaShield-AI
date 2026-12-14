@@ -1,0 +1,250 @@
+[
+  {
+    "id": "removed_operation",
+    "old": {"/payment": {"get": {"responses": {"204": {"description": "No content"}}}}},
+    "new": {"/payment": {"post": {"responses": {"204": {"description": "No content"}}}}},
+    "expected": [
+      {
+        "kind": "operation_removed",
+        "classification": "breaking",
+        "operation": ["GET", "/payment"],
+        "old_pointer": "/paths/~1payment/get"
+      },
+      {
+        "kind": "operation_added",
+        "classification": "compatible",
+        "operation": ["POST", "/payment"],
+        "new_pointer": "/paths/~1payment/post"
+      }
+    ]
+  },
+  {
+    "id": "removed_optional_response_property",
+    "old": {
+      "/payment": {
+        "get": {
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {"schema": {"type": "object", "properties": {"a/b~c": {"type": "string"}}}}
+              }
+            }
+          }
+        }
+      }
+    },
+    "new": {
+      "/payment": {
+        "get": {
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {"application/json": {"schema": {"type": "object"}}}
+            }
+          }
+        }
+      }
+    },
+    "expected": [
+      {
+        "kind": "response_field_removed",
+        "classification": "potentially_breaking",
+        "operation": ["GET", "/payment"],
+        "section": "response",
+        "status": "200",
+        "media_type": "application/json",
+        "field": ["a/b~c"],
+        "old_pointer": "/paths/~1payment/get/responses/200/content/application~1json/schema/properties/a~1b~0c"
+      }
+    ]
+  },
+  {
+    "id": "added_required_request_property",
+    "old": {
+      "/payment": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {"schema": {"type": "object", "properties": {"existing": {"type": "string"}}}}
+            }
+          },
+          "responses": {"204": {"description": "No content"}}
+        }
+      }
+    },
+    "new": {
+      "/payment": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {"existing": {"type": "string"}, "currency": {"type": "string"}},
+                  "required": ["existing", "currency"]
+                }
+              }
+            }
+          },
+          "responses": {"204": {"description": "No content"}}
+        }
+      }
+    },
+    "expected": [
+      {
+        "kind": "required_request_field_added",
+        "classification": "breaking",
+        "operation": ["POST", "/payment"],
+        "section": "request",
+        "media_type": "application/json",
+        "field": ["currency"],
+        "new_pointer": "/paths/~1payment/post/requestBody/content/application~1json/schema/properties/currency"
+      },
+      {
+        "kind": "required_request_field_added",
+        "classification": "breaking",
+        "operation": ["POST", "/payment"],
+        "section": "request",
+        "media_type": "application/json",
+        "field": ["existing"],
+        "old_pointer": "/paths/~1payment/post/requestBody/content/application~1json/schema/properties/existing",
+        "new_pointer": "/paths/~1payment/post/requestBody/content/application~1json/schema/properties/existing"
+      }
+    ]
+  },
+  {
+    "id": "type_change_scoped_to_status_and_media_type",
+    "old": {
+      "/payment": {
+        "get": {
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {"schema": {"type": "object", "properties": {"amount": {"type": "integer"}}}},
+                "text/plain": {"schema": {"type": "integer"}}
+              }
+            },
+            "202": {
+              "description": "Pending",
+              "content": {"application/json": {"schema": {"type": "integer"}}}
+            }
+          }
+        }
+      }
+    },
+    "new": {
+      "/payment": {
+        "get": {
+          "responses": {
+            "202": {
+              "description": "Pending",
+              "content": {"application/json": {"schema": {"type": "integer"}}}
+            },
+            "200": {
+              "description": "OK",
+              "content": {
+                "text/plain": {"schema": {"type": "integer"}},
+                "APPLICATION/JSON": {"schema": {"type": "object", "properties": {"amount": {"type": "string"}}}}
+              }
+            }
+          }
+        }
+      }
+    },
+    "expected": [
+      {
+        "kind": "primitive_type_changed",
+        "classification": "breaking",
+        "operation": ["GET", "/payment"],
+        "section": "response",
+        "status": "200",
+        "media_type": "application/json",
+        "field": ["amount"],
+        "old_pointer": "/paths/~1payment/get/responses/200/content/application~1json/schema/properties/amount/type",
+        "new_pointer": "/paths/~1payment/get/responses/200/content/APPLICATION~1JSON/schema/properties/amount/type"
+      }
+    ]
+  },
+  {
+    "id": "compatible_field_addition_to_open_response",
+    "old": {
+      "/payment": {
+        "get": {
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {"application/json": {"schema": {"type": "object"}}}
+            }
+          }
+        }
+      }
+    },
+    "new": {
+      "/payment": {
+        "get": {
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {"schema": {"type": "object", "properties": {"receipt": {"type": "string"}}}}
+              }
+            }
+          }
+        }
+      }
+    },
+    "expected": [
+      {
+        "kind": "response_field_added",
+        "classification": "compatible",
+        "operation": ["GET", "/payment"],
+        "section": "response",
+        "status": "200",
+        "media_type": "application/json",
+        "field": ["receipt"],
+        "new_pointer": "/paths/~1payment/get/responses/200/content/application~1json/schema/properties/receipt"
+      }
+    ]
+  },
+  {
+    "id": "unsupported_composition_suppresses_comparison",
+    "old": {
+      "/payment": {
+        "get": {
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {"schema": {"type": "object", "properties": {"old": {"type": "string"}}}}
+              }
+            }
+          }
+        }
+      }
+    },
+    "new": {
+      "/payment": {
+        "get": {
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {"schema": {"type": "object", "oneOf": [{"type": "object"}]}}
+              }
+            }
+          }
+        }
+      }
+    },
+    "expected": [
+      {
+        "kind": "unsupported_construct",
+        "classification": "unknown",
+        "operation": ["GET", "/payment"],
+        "new_pointer": "/paths/~1payment/get/responses/200/content/application~1json/schema/oneOf"
+      }
+    ]
+  }
+]

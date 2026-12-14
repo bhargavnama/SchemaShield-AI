@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schemashield"
+version = "0.1.0"
+description = "Local contract-drift demo for a synthetic payments integration"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "httpx>=0.28,<1",
+    "pydantic>=2.10,<3",
+    "uvicorn>=0.34,<1",
+]
+
+[project.optional-dependencies]
+browser = ["playwright==1.66.0"]
+dev = [
+    "anyio>=4,<5",
+    "openapi-schema-validator>=0.6,<1",
+    "openapi-spec-validator>=0.7,<1",
+    "pytest>=8,<10",
+    "ruff>=0.11,<1",
+]
+
+[tool.setuptools]
+packages = ["schemashield", "demo", "demo.providers", "demo.consumer"]
+package-dir = { schemashield = "src/schemashield" }
+
+[tool.setuptools.package-data]
+"demo.providers" = ["contracts/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib --strict-config --strict-markers"
+
+[tool.ruff]
+target-version = "py311"
+src = ["src", "."]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

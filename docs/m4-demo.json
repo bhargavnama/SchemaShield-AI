@@ -1,0 +1,1036 @@
+{
+  "adapter_sha256": {
+    "applied": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+    "original": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+    "restored": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d"
+  },
+  "applied": {
+    "after_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+    "before_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+    "candidate_id": "9b4b105c-74d6-44c2-8502-3923dfbb0582",
+    "created_at": "2026-12-01T18:39:08.295616Z",
+    "finished_at": "2026-12-01T18:39:08.302616Z",
+    "id": "7ddda15e-f862-40e7-b50e-dd576c551995",
+    "incident_version": 6,
+    "kind": "apply",
+    "status": "COMPLETED"
+  },
+  "applied_validation": {
+    "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+    "cleanup_confirmed": true,
+    "detail": "",
+    "duration_ms": 3065,
+    "exit_code": 0,
+    "image_id": "sha256:5bd06ab10369bdcaa60331bd23adfa160720a4fb0cb9f87d40d86b3b4e5aabbb",
+    "isolation": {
+      "auto_remove": true,
+      "candidate_mount": {
+        "read_only": true,
+        "target": "/candidate/adapter.py"
+      },
+      "cgroup_namespace": "private",
+      "dropped_capabilities": [
+        "ALL"
+      ],
+      "init": true,
+      "ipc": "none",
+      "log_driver": "none",
+      "memory_bytes": 268435456,
+      "memory_swap_bytes": 268435456,
+      "nano_cpus": 1000000000,
+      "network": "none",
+      "pids_limit": 64,
+      "privileged": false,
+      "read_only_root": true,
+      "runtime": {
+        "active_network_interfaces": [
+          "lo"
+        ],
+        "candidate_read_only": true,
+        "capabilities": {
+          "CapBnd": 0,
+          "CapEff": 0,
+          "CapPrm": 0
+        },
+        "gid": 65532,
+        "network_interfaces": [
+          "erspan0",
+          "gre0",
+          "gretap0",
+          "ip6_vti0",
+          "ip6gre0",
+          "ip6tnl0",
+          "ip_vti0",
+          "lo",
+          "sit0",
+          "tunl0"
+        ],
+        "no_new_privileges": true,
+        "root_read_only": true,
+        "routed_network_interfaces": [
+          "lo"
+        ],
+        "scratch_flags": [
+          "nodev",
+          "noexec",
+          "nosuid",
+          "relatime",
+          "rw",
+          "size=16384k"
+        ],
+        "scratch_fs": "tmpfs",
+        "seccomp_mode": 2,
+        "uid": 65532
+      },
+      "scratch": {
+        "/tmp": "rw,noexec,nosuid,nodev,size=16777216,mode=1777"
+      },
+      "security_options": [
+        "no-new-privileges"
+      ],
+      "user": "65532:65532"
+    },
+    "log": "{\"candidate_sha256\": \"72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe\", \"isolation\": {\"active_network_interfaces\": [\"lo\"], \"candidate_read_only\": true, \"capabilities\": {\"CapBnd\": 0, \"CapEff\": 0, \"CapPrm\": 0}, \"gid\": 65532, \"network_interfaces\": [\"erspan0\", \"gre0\", \"gretap0\", \"ip6_vti0\", \"ip6gre0\", \"ip6tnl0\", \"ip_vti0\", \"lo\", \"sit0\", \"tunl0\"], \"no_new_privileges\": true, \"root_read_only\": true, \"routed_network_interfaces\": [\"lo\"], \"scratch_flags\": [\"nodev\", \"noexec\", \"nosuid\", \"relatime\", \"rw\", \"size=16384k\"], \"scratch_fs\": \"tmpfs\", \"seccomp_mode\": 2, \"uid\": 65532}, \"test_bundle_sha256\": \"58303db1b6ee540194ca881555fc8508367c42c58518e1aedf1fe4652d82a729\", \"tests\": [{\"evidence\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}, \"name\": \"provider_v1_contract\", \"passed\": true}, {\"evidence\": {\"amount\": 100, \"payment_id\": \"demo-001\"}, \"name\": \"provider_v2_contract\", \"passed\": true}, {\"evidence\": {\"payment\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}}, \"name\": \"legacy_v1_canonical_output\", \"passed\": true}, {\"evidence\": {\"args\": [\"transaction_id\"], \"error\": \"KeyError\"}, \"name\": \"legacy_v2_missing_field\", \"passed\": true}, {\"evidence\": {\"payment\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}}, \"name\": \"candidate_v2_canonical_output\", \"passed\": true}]}\n",
+    "output_truncated": false,
+    "status": "passed",
+    "test_bundle_sha256": "58303db1b6ee540194ca881555fc8508367c42c58518e1aedf1fe4652d82a729",
+    "tests": [
+      {
+        "evidence": {
+          "amount": 100,
+          "transaction_id": "demo-001"
+        },
+        "name": "provider_v1_contract",
+        "passed": true
+      },
+      {
+        "evidence": {
+          "amount": 100,
+          "payment_id": "demo-001"
+        },
+        "name": "provider_v2_contract",
+        "passed": true
+      },
+      {
+        "evidence": {
+          "payment": {
+            "amount": 100,
+            "transaction_id": "demo-001"
+          }
+        },
+        "name": "legacy_v1_canonical_output",
+        "passed": true
+      },
+      {
+        "evidence": {
+          "args": [
+            "transaction_id"
+          ],
+          "error": "KeyError"
+        },
+        "name": "legacy_v2_missing_field",
+        "passed": true
+      },
+      {
+        "evidence": {
+          "payment": {
+            "amount": 100,
+            "transaction_id": "demo-001"
+          }
+        },
+        "name": "candidate_v2_canonical_output",
+        "passed": true
+      }
+    ]
+  },
+  "approved": {
+    "actor_label": "local-operator",
+    "candidate_id": "9b4b105c-74d6-44c2-8502-3923dfbb0582",
+    "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+    "created_at": "2026-12-01T18:39:08.287333Z",
+    "decision": "approve",
+    "id": "54939ffe-e9d4-45ad-bf3d-d11e11f7bafa",
+    "incident_version": 6,
+    "receipt_sha256": "4e1115126a750cb9d0af64e6128673e13bb199edb5e0f633d001aeb1b33cf2c9"
+  },
+  "audit_after_restart": [
+    {
+      "created_at": "2026-12-01T18:39:05.208495Z",
+      "event_type": "DETECTED",
+      "id": "46761f89-022b-4980-80ed-2ba3cca9ef67",
+      "incident_id": "a8bea41b-6c68-4e24-aaef-4bd2c915cee0",
+      "payload": {
+        "old_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+        "state": "DETECTED",
+        "target_sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2",
+        "version": 1
+      },
+      "sequence": 1
+    },
+    {
+      "created_at": "2026-12-01T18:39:05.215053Z",
+      "event_type": "ANALYZED",
+      "id": "522fc474-07e2-43e3-b067-04c20b9bb3fd",
+      "incident_id": "a8bea41b-6c68-4e24-aaef-4bd2c915cee0",
+      "payload": {
+        "changes": 2,
+        "impacts": 2,
+        "previous_state": "DETECTED",
+        "state": "ANALYZED",
+        "version": 2
+      },
+      "sequence": 2
+    },
+    {
+      "created_at": "2026-12-01T18:39:05.223320Z",
+      "event_type": "PROPOSED",
+      "id": "62cde4d1-c249-4551-a940-eb37cd1b0f44",
+      "incident_id": "a8bea41b-6c68-4e24-aaef-4bd2c915cee0",
+      "payload": {
+        "attempt": 1,
+        "candidate_id": "9b4b105c-74d6-44c2-8502-3923dfbb0582",
+        "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+        "previous_state": "ANALYZED",
+        "state": "PROPOSED",
+        "version": 3
+      },
+      "sequence": 3
+    },
+    {
+      "created_at": "2026-12-01T18:39:05.231161Z",
+      "event_type": "VALIDATING",
+      "id": "80f9c5f0-e314-4033-b1e2-e38667aa3853",
+      "incident_id": "a8bea41b-6c68-4e24-aaef-4bd2c915cee0",
+      "payload": {
+        "attempt": 1,
+        "candidate_id": "9b4b105c-74d6-44c2-8502-3923dfbb0582",
+        "previous_state": "PROPOSED",
+        "state": "VALIDATING",
+        "test_bundle_sha256": "58303db1b6ee540194ca881555fc8508367c42c58518e1aedf1fe4652d82a729",
+        "version": 4
+      },
+      "sequence": 4
+    },
+    {
+      "created_at": "2026-12-01T18:39:08.272542Z",
+      "event_type": "VALIDATED",
+      "id": "aa20040a-f27d-49eb-9f57-849ed7a8ea9b",
+      "incident_id": "a8bea41b-6c68-4e24-aaef-4bd2c915cee0",
+      "payload": {
+        "attempt": 1,
+        "candidate_id": "9b4b105c-74d6-44c2-8502-3923dfbb0582",
+        "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+        "previous_state": "VALIDATING",
+        "receipt_sha256": "4e1115126a750cb9d0af64e6128673e13bb199edb5e0f633d001aeb1b33cf2c9",
+        "result": "passed",
+        "state": "AWAITING_APPROVAL",
+        "version": 5
+      },
+      "sequence": 5
+    },
+    {
+      "created_at": "2026-12-01T18:39:08.287485Z",
+      "event_type": "APPROVED",
+      "id": "d0f0e3d7-8aa7-4c83-a9b8-728cf3e00e5d",
+      "incident_id": "a8bea41b-6c68-4e24-aaef-4bd2c915cee0",
+      "payload": {
+        "actor_label": "local-operator",
+        "approval_id": "54939ffe-e9d4-45ad-bf3d-d11e11f7bafa",
+        "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+        "previous_state": "AWAITING_APPROVAL",
+        "receipt_sha256": "4e1115126a750cb9d0af64e6128673e13bb199edb5e0f633d001aeb1b33cf2c9",
+        "state": "AWAITING_APPROVAL",
+        "version": 6
+      },
+      "sequence": 6
+    },
+    {
+      "created_at": "2026-12-01T18:39:08.295847Z",
+      "event_type": "APPLY_INTENT",
+      "id": "cd11e8a4-1f27-4742-9775-c7ee7536b346",
+      "incident_id": "a8bea41b-6c68-4e24-aaef-4bd2c915cee0",
+      "payload": {
+        "after_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+        "before_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "intent_id": "7ddda15e-f862-40e7-b50e-dd576c551995",
+        "version": 6
+      },
+      "sequence": 7
+    },
+    {
+      "created_at": "2026-12-01T18:39:08.302854Z",
+      "event_type": "APPLIED",
+      "id": "3bd92391-f9f1-493a-9fcf-cb54173e8357",
+      "incident_id": "a8bea41b-6c68-4e24-aaef-4bd2c915cee0",
+      "payload": {
+        "intent_id": "7ddda15e-f862-40e7-b50e-dd576c551995",
+        "previous_state": "AWAITING_APPROVAL",
+        "source_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+        "state": "APPLIED",
+        "version": 7
+      },
+      "sequence": 8
+    },
+    {
+      "created_at": "2026-12-01T18:39:11.379632Z",
+      "event_type": "ROLLBACK_INTENT",
+      "id": "02948aef-39ad-4808-8f01-84b2920ca599",
+      "incident_id": "a8bea41b-6c68-4e24-aaef-4bd2c915cee0",
+      "payload": {
+        "after_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "before_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+        "intent_id": "f34a2d0f-5d01-4194-bbe9-367dc4ab5633",
+        "version": 7
+      },
+      "sequence": 9
+    },
+    {
+      "created_at": "2026-12-01T18:39:11.388329Z",
+      "event_type": "ROLLED_BACK",
+      "id": "4a5cdb17-4685-4844-9bf0-58de739cf29f",
+      "incident_id": "a8bea41b-6c68-4e24-aaef-4bd2c915cee0",
+      "payload": {
+        "intent_id": "f34a2d0f-5d01-4194-bbe9-367dc4ab5633",
+        "previous_state": "APPLIED",
+        "source_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "state": "ROLLED_BACK",
+        "version": 8
+      },
+      "sequence": 10
+    }
+  ],
+  "baseline_validation": {
+    "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+    "cleanup_confirmed": true,
+    "detail": "",
+    "duration_ms": 3017,
+    "exit_code": 0,
+    "image_id": "sha256:5bd06ab10369bdcaa60331bd23adfa160720a4fb0cb9f87d40d86b3b4e5aabbb",
+    "isolation": {
+      "auto_remove": true,
+      "candidate_mount": {
+        "read_only": true,
+        "target": "/candidate/adapter.py"
+      },
+      "cgroup_namespace": "private",
+      "dropped_capabilities": [
+        "ALL"
+      ],
+      "init": true,
+      "ipc": "none",
+      "log_driver": "none",
+      "memory_bytes": 268435456,
+      "memory_swap_bytes": 268435456,
+      "nano_cpus": 1000000000,
+      "network": "none",
+      "pids_limit": 64,
+      "privileged": false,
+      "read_only_root": true,
+      "runtime": {
+        "active_network_interfaces": [
+          "lo"
+        ],
+        "candidate_read_only": true,
+        "capabilities": {
+          "CapBnd": 0,
+          "CapEff": 0,
+          "CapPrm": 0
+        },
+        "gid": 65532,
+        "network_interfaces": [
+          "erspan0",
+          "gre0",
+          "gretap0",
+          "ip6_vti0",
+          "ip6gre0",
+          "ip6tnl0",
+          "ip_vti0",
+          "lo",
+          "sit0",
+          "tunl0"
+        ],
+        "no_new_privileges": true,
+        "root_read_only": true,
+        "routed_network_interfaces": [
+          "lo"
+        ],
+        "scratch_flags": [
+          "nodev",
+          "noexec",
+          "nosuid",
+          "relatime",
+          "rw",
+          "size=16384k"
+        ],
+        "scratch_fs": "tmpfs",
+        "seccomp_mode": 2,
+        "uid": 65532
+      },
+      "scratch": {
+        "/tmp": "rw,noexec,nosuid,nodev,size=16777216,mode=1777"
+      },
+      "security_options": [
+        "no-new-privileges"
+      ],
+      "user": "65532:65532"
+    },
+    "log": "{\"candidate_sha256\": \"72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe\", \"isolation\": {\"active_network_interfaces\": [\"lo\"], \"candidate_read_only\": true, \"capabilities\": {\"CapBnd\": 0, \"CapEff\": 0, \"CapPrm\": 0}, \"gid\": 65532, \"network_interfaces\": [\"erspan0\", \"gre0\", \"gretap0\", \"ip6_vti0\", \"ip6gre0\", \"ip6tnl0\", \"ip_vti0\", \"lo\", \"sit0\", \"tunl0\"], \"no_new_privileges\": true, \"root_read_only\": true, \"routed_network_interfaces\": [\"lo\"], \"scratch_flags\": [\"nodev\", \"noexec\", \"nosuid\", \"relatime\", \"rw\", \"size=16384k\"], \"scratch_fs\": \"tmpfs\", \"seccomp_mode\": 2, \"uid\": 65532}, \"test_bundle_sha256\": \"58303db1b6ee540194ca881555fc8508367c42c58518e1aedf1fe4652d82a729\", \"tests\": [{\"evidence\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}, \"name\": \"provider_v1_contract\", \"passed\": true}, {\"evidence\": {\"amount\": 100, \"payment_id\": \"demo-001\"}, \"name\": \"provider_v2_contract\", \"passed\": true}, {\"evidence\": {\"payment\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}}, \"name\": \"legacy_v1_canonical_output\", \"passed\": true}, {\"evidence\": {\"args\": [\"transaction_id\"], \"error\": \"KeyError\"}, \"name\": \"legacy_v2_missing_field\", \"passed\": true}, {\"evidence\": {\"payment\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}}, \"name\": \"candidate_v2_canonical_output\", \"passed\": true}]}\n",
+    "output_truncated": false,
+    "status": "passed",
+    "test_bundle_sha256": "58303db1b6ee540194ca881555fc8508367c42c58518e1aedf1fe4652d82a729",
+    "tests": [
+      {
+        "evidence": {
+          "amount": 100,
+          "transaction_id": "demo-001"
+        },
+        "name": "provider_v1_contract",
+        "passed": true
+      },
+      {
+        "evidence": {
+          "amount": 100,
+          "payment_id": "demo-001"
+        },
+        "name": "provider_v2_contract",
+        "passed": true
+      },
+      {
+        "evidence": {
+          "payment": {
+            "amount": 100,
+            "transaction_id": "demo-001"
+          }
+        },
+        "name": "legacy_v1_canonical_output",
+        "passed": true
+      },
+      {
+        "evidence": {
+          "args": [
+            "transaction_id"
+          ],
+          "error": "KeyError"
+        },
+        "name": "legacy_v2_missing_field",
+        "passed": true
+      },
+      {
+        "evidence": {
+          "payment": {
+            "amount": 100,
+            "transaction_id": "demo-001"
+          }
+        },
+        "name": "candidate_v2_canonical_output",
+        "passed": true
+      }
+    ]
+  },
+  "execution": "real Docker Desktop in temporary synthetic workspaces",
+  "post_rollback_validation": {
+    "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+    "cleanup_confirmed": true,
+    "detail": "",
+    "duration_ms": 3053,
+    "exit_code": 0,
+    "image_id": "sha256:5bd06ab10369bdcaa60331bd23adfa160720a4fb0cb9f87d40d86b3b4e5aabbb",
+    "isolation": {
+      "auto_remove": true,
+      "candidate_mount": {
+        "read_only": true,
+        "target": "/candidate/adapter.py"
+      },
+      "cgroup_namespace": "private",
+      "dropped_capabilities": [
+        "ALL"
+      ],
+      "init": true,
+      "ipc": "none",
+      "log_driver": "none",
+      "memory_bytes": 268435456,
+      "memory_swap_bytes": 268435456,
+      "nano_cpus": 1000000000,
+      "network": "none",
+      "pids_limit": 64,
+      "privileged": false,
+      "read_only_root": true,
+      "runtime": {
+        "active_network_interfaces": [
+          "lo"
+        ],
+        "candidate_read_only": true,
+        "capabilities": {
+          "CapBnd": 0,
+          "CapEff": 0,
+          "CapPrm": 0
+        },
+        "gid": 65532,
+        "network_interfaces": [
+          "erspan0",
+          "gre0",
+          "gretap0",
+          "ip6_vti0",
+          "ip6gre0",
+          "ip6tnl0",
+          "ip_vti0",
+          "lo",
+          "sit0",
+          "tunl0"
+        ],
+        "no_new_privileges": true,
+        "root_read_only": true,
+        "routed_network_interfaces": [
+          "lo"
+        ],
+        "scratch_flags": [
+          "nodev",
+          "noexec",
+          "nosuid",
+          "relatime",
+          "rw",
+          "size=16384k"
+        ],
+        "scratch_fs": "tmpfs",
+        "seccomp_mode": 2,
+        "uid": 65532
+      },
+      "scratch": {
+        "/tmp": "rw,noexec,nosuid,nodev,size=16777216,mode=1777"
+      },
+      "security_options": [
+        "no-new-privileges"
+      ],
+      "user": "65532:65532"
+    },
+    "log": "{\"candidate_sha256\": \"72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe\", \"isolation\": {\"active_network_interfaces\": [\"lo\"], \"candidate_read_only\": true, \"capabilities\": {\"CapBnd\": 0, \"CapEff\": 0, \"CapPrm\": 0}, \"gid\": 65532, \"network_interfaces\": [\"erspan0\", \"gre0\", \"gretap0\", \"ip6_vti0\", \"ip6gre0\", \"ip6tnl0\", \"ip_vti0\", \"lo\", \"sit0\", \"tunl0\"], \"no_new_privileges\": true, \"root_read_only\": true, \"routed_network_interfaces\": [\"lo\"], \"scratch_flags\": [\"nodev\", \"noexec\", \"nosuid\", \"relatime\", \"rw\", \"size=16384k\"], \"scratch_fs\": \"tmpfs\", \"seccomp_mode\": 2, \"uid\": 65532}, \"test_bundle_sha256\": \"58303db1b6ee540194ca881555fc8508367c42c58518e1aedf1fe4652d82a729\", \"tests\": [{\"evidence\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}, \"name\": \"provider_v1_contract\", \"passed\": true}, {\"evidence\": {\"amount\": 100, \"payment_id\": \"demo-001\"}, \"name\": \"provider_v2_contract\", \"passed\": true}, {\"evidence\": {\"payment\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}}, \"name\": \"legacy_v1_canonical_output\", \"passed\": true}, {\"evidence\": {\"args\": [\"transaction_id\"], \"error\": \"KeyError\"}, \"name\": \"legacy_v2_missing_field\", \"passed\": true}, {\"evidence\": {\"payment\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}}, \"name\": \"candidate_v2_canonical_output\", \"passed\": true}]}\n",
+    "output_truncated": false,
+    "status": "passed",
+    "test_bundle_sha256": "58303db1b6ee540194ca881555fc8508367c42c58518e1aedf1fe4652d82a729",
+    "tests": [
+      {
+        "evidence": {
+          "amount": 100,
+          "transaction_id": "demo-001"
+        },
+        "name": "provider_v1_contract",
+        "passed": true
+      },
+      {
+        "evidence": {
+          "amount": 100,
+          "payment_id": "demo-001"
+        },
+        "name": "provider_v2_contract",
+        "passed": true
+      },
+      {
+        "evidence": {
+          "payment": {
+            "amount": 100,
+            "transaction_id": "demo-001"
+          }
+        },
+        "name": "legacy_v1_canonical_output",
+        "passed": true
+      },
+      {
+        "evidence": {
+          "args": [
+            "transaction_id"
+          ],
+          "error": "KeyError"
+        },
+        "name": "legacy_v2_missing_field",
+        "passed": true
+      },
+      {
+        "evidence": {
+          "payment": {
+            "amount": 100,
+            "transaction_id": "demo-001"
+          }
+        },
+        "name": "candidate_v2_canonical_output",
+        "passed": true
+      }
+    ]
+  },
+  "rejection": {
+    "apply_http_status": 409,
+    "audit": [
+      {
+        "created_at": "2026-12-01T18:39:14.451747Z",
+        "event_type": "DETECTED",
+        "id": "d8300644-3495-4694-a54e-253bc561a994",
+        "incident_id": "08aae3a3-e370-4ecf-9fd1-f52881fe889e",
+        "payload": {
+          "old_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+          "state": "DETECTED",
+          "target_sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2",
+          "version": 1
+        },
+        "sequence": 1
+      },
+      {
+        "created_at": "2026-12-01T18:39:14.460712Z",
+        "event_type": "ANALYZED",
+        "id": "a8c1d630-b1f5-49a2-8104-9ddfa6083d79",
+        "incident_id": "08aae3a3-e370-4ecf-9fd1-f52881fe889e",
+        "payload": {
+          "changes": 2,
+          "impacts": 2,
+          "previous_state": "DETECTED",
+          "state": "ANALYZED",
+          "version": 2
+        },
+        "sequence": 2
+      },
+      {
+        "created_at": "2026-12-01T18:39:14.468486Z",
+        "event_type": "PROPOSED",
+        "id": "a12c69b7-ff03-4a77-b2bb-eba229e085c4",
+        "incident_id": "08aae3a3-e370-4ecf-9fd1-f52881fe889e",
+        "payload": {
+          "attempt": 1,
+          "candidate_id": "4d3a5f48-cfd5-4e64-b347-b145f33f966f",
+          "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+          "previous_state": "ANALYZED",
+          "state": "PROPOSED",
+          "version": 3
+        },
+        "sequence": 3
+      },
+      {
+        "created_at": "2026-12-01T18:39:14.476634Z",
+        "event_type": "VALIDATING",
+        "id": "ad0cff36-723e-4029-875e-118e7df56dbc",
+        "incident_id": "08aae3a3-e370-4ecf-9fd1-f52881fe889e",
+        "payload": {
+          "attempt": 1,
+          "candidate_id": "4d3a5f48-cfd5-4e64-b347-b145f33f966f",
+          "previous_state": "PROPOSED",
+          "state": "VALIDATING",
+          "test_bundle_sha256": "58303db1b6ee540194ca881555fc8508367c42c58518e1aedf1fe4652d82a729",
+          "version": 4
+        },
+        "sequence": 4
+      },
+      {
+        "created_at": "2026-12-01T18:39:17.543537Z",
+        "event_type": "VALIDATED",
+        "id": "f84a9f3d-638f-4cf6-97fa-06169b20cb6a",
+        "incident_id": "08aae3a3-e370-4ecf-9fd1-f52881fe889e",
+        "payload": {
+          "attempt": 1,
+          "candidate_id": "4d3a5f48-cfd5-4e64-b347-b145f33f966f",
+          "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+          "previous_state": "VALIDATING",
+          "receipt_sha256": "10dd6f8cff0341d370b607767aeaf993119c82481d86d10b9a449a3e88d23858",
+          "result": "passed",
+          "state": "AWAITING_APPROVAL",
+          "version": 5
+        },
+        "sequence": 5
+      },
+      {
+        "created_at": "2026-12-01T18:39:17.557059Z",
+        "event_type": "REJECTED",
+        "id": "884d4208-0919-46f9-be6a-9c7a482b177f",
+        "incident_id": "08aae3a3-e370-4ecf-9fd1-f52881fe889e",
+        "payload": {
+          "actor_label": "local-operator",
+          "approval_id": "9c57ab51-e94e-4a60-a3b8-203c2a61d5b3",
+          "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+          "previous_state": "AWAITING_APPROVAL",
+          "receipt_sha256": "10dd6f8cff0341d370b607767aeaf993119c82481d86d10b9a449a3e88d23858",
+          "state": "REJECTED",
+          "version": 6
+        },
+        "sequence": 6
+      }
+    ],
+    "response": {
+      "detail": "operation requires AWAITING_APPROVAL, current state is REJECTED"
+    },
+    "state": "REJECTED"
+  },
+  "restarted_state": "ROLLED_BACK",
+  "rollback": {
+    "after_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+    "before_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+    "candidate_id": "9b4b105c-74d6-44c2-8502-3923dfbb0582",
+    "created_at": "2026-12-01T18:39:11.379468Z",
+    "finished_at": "2026-12-01T18:39:11.388159Z",
+    "id": "f34a2d0f-5d01-4194-bbe9-367dc4ab5633",
+    "incident_version": 7,
+    "kind": "rollback",
+    "status": "COMPLETED"
+  },
+  "stale_source": {
+    "apply_http_status": 409,
+    "audit": [
+      {
+        "created_at": "2026-12-01T18:39:17.565628Z",
+        "event_type": "DETECTED",
+        "id": "1e653822-00b2-4542-b759-fb721dc6ebcf",
+        "incident_id": "f12d81c0-8465-4c1d-887b-2fbc93a8a6c8",
+        "payload": {
+          "old_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+          "state": "DETECTED",
+          "target_sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2",
+          "version": 1
+        },
+        "sequence": 1
+      },
+      {
+        "created_at": "2026-12-01T18:39:17.571046Z",
+        "event_type": "ANALYZED",
+        "id": "e89a2863-0784-4db6-9c1a-72a4b38cbfeb",
+        "incident_id": "f12d81c0-8465-4c1d-887b-2fbc93a8a6c8",
+        "payload": {
+          "changes": 2,
+          "impacts": 2,
+          "previous_state": "DETECTED",
+          "state": "ANALYZED",
+          "version": 2
+        },
+        "sequence": 2
+      },
+      {
+        "created_at": "2026-12-01T18:39:17.578503Z",
+        "event_type": "PROPOSED",
+        "id": "dd728ab4-768e-4148-a846-0a2a4dfc6ed2",
+        "incident_id": "f12d81c0-8465-4c1d-887b-2fbc93a8a6c8",
+        "payload": {
+          "attempt": 1,
+          "candidate_id": "b9dff24f-16a3-4fd2-bbef-1371ccb34eaf",
+          "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+          "previous_state": "ANALYZED",
+          "state": "PROPOSED",
+          "version": 3
+        },
+        "sequence": 3
+      },
+      {
+        "created_at": "2026-12-01T18:39:17.586031Z",
+        "event_type": "VALIDATING",
+        "id": "5fd0be30-5cb7-419f-91dc-c6c9dba079b1",
+        "incident_id": "f12d81c0-8465-4c1d-887b-2fbc93a8a6c8",
+        "payload": {
+          "attempt": 1,
+          "candidate_id": "b9dff24f-16a3-4fd2-bbef-1371ccb34eaf",
+          "previous_state": "PROPOSED",
+          "state": "VALIDATING",
+          "test_bundle_sha256": "58303db1b6ee540194ca881555fc8508367c42c58518e1aedf1fe4652d82a729",
+          "version": 4
+        },
+        "sequence": 4
+      },
+      {
+        "created_at": "2026-12-01T18:39:20.658106Z",
+        "event_type": "VALIDATED",
+        "id": "ae995a65-446e-495f-bb39-efce1a798270",
+        "incident_id": "f12d81c0-8465-4c1d-887b-2fbc93a8a6c8",
+        "payload": {
+          "attempt": 1,
+          "candidate_id": "b9dff24f-16a3-4fd2-bbef-1371ccb34eaf",
+          "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+          "previous_state": "VALIDATING",
+          "receipt_sha256": "25b0f68177d09118ea01ab419541996e37fd6f6b037e97f1dacbc0b77dd2b26f",
+          "result": "passed",
+          "state": "AWAITING_APPROVAL",
+          "version": 5
+        },
+        "sequence": 5
+      },
+      {
+        "created_at": "2026-12-01T18:39:20.673169Z",
+        "event_type": "APPROVED",
+        "id": "9e442681-f36e-4a8c-b2e5-7841b8f97cd0",
+        "incident_id": "f12d81c0-8465-4c1d-887b-2fbc93a8a6c8",
+        "payload": {
+          "actor_label": "local-operator",
+          "approval_id": "2cc1bbad-cd2a-4240-a2f6-3573be372150",
+          "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+          "previous_state": "AWAITING_APPROVAL",
+          "receipt_sha256": "25b0f68177d09118ea01ab419541996e37fd6f6b037e97f1dacbc0b77dd2b26f",
+          "state": "AWAITING_APPROVAL",
+          "version": 6
+        },
+        "sequence": 6
+      },
+      {
+        "created_at": "2026-12-01T18:39:20.678590Z",
+        "event_type": "APPLY_REFUSED",
+        "id": "1518b2f1-0e59-4944-b3d5-3157b3888927",
+        "incident_id": "f12d81c0-8465-4c1d-887b-2fbc93a8a6c8",
+        "payload": {
+          "previous_state": "AWAITING_APPROVAL",
+          "reason": "adapter source hash is stale or incorrect",
+          "state": "STALE",
+          "version": 7
+        },
+        "sequence": 7
+      }
+    ],
+    "external_sha256": "1820e7c5953a11fe2da0188b6884df5e5f1a61f712049c6d571ea6ad5f3a8dd8",
+    "response": {
+      "detail": "adapter source hash is stale or incorrect"
+    },
+    "state": "STALE"
+  },
+  "validated_incident": {
+    "approval": null,
+    "attempts": 1,
+    "candidates": [
+      {
+        "attempt": 1,
+        "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+        "changed_lines": 2,
+        "created_at": "2026-12-01T18:39:05.223050Z",
+        "diff": "--- a/demo/consumer/adapter.py\n+++ b/demo/consumer/adapter.py\n@@ -15,4 +15,4 @@\n     response = await client.get(PAYMENT_PATH)\n     response.raise_for_status()\n     payload = response.json()\n-    return {\"transaction_id\": payload[\"transaction_id\"], \"amount\": payload[\"amount\"]}\n+    return {\"transaction_id\": payload[\"payment_id\"], \"amount\": payload[\"amount\"]}\n",
+        "edit": {
+          "expected_original_expression": "payload[\"transaction_id\"]",
+          "line": 18,
+          "replacement_expression": "payload[\"payment_id\"]"
+        },
+        "hint_sha256": "a34cf02bf166b4aac2209a4e6c3d7c9da692d948f5d098a8915ffe4ba11cfd9e",
+        "id": "9b4b105c-74d6-44c2-8502-3923dfbb0582",
+        "incident_id": "a8bea41b-6c68-4e24-aaef-4bd2c915cee0",
+        "old_contract_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+        "relative_path": "demo/consumer/adapter.py",
+        "source_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "target_contract_sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2",
+        "validation": {
+          "candidate_id": "9b4b105c-74d6-44c2-8502-3923dfbb0582",
+          "created_at": "2026-12-01T18:39:08.272308Z",
+          "id": "b9d8329b-5e01-4f99-9d53-fff55ff3eaec",
+          "passed": true,
+          "receipt_sha256": "4e1115126a750cb9d0af64e6128673e13bb199edb5e0f633d001aeb1b33cf2c9",
+          "result": {
+            "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+            "cleanup_confirmed": true,
+            "detail": "",
+            "duration_ms": 3038,
+            "exit_code": 0,
+            "image_id": "sha256:5bd06ab10369bdcaa60331bd23adfa160720a4fb0cb9f87d40d86b3b4e5aabbb",
+            "isolation": {
+              "auto_remove": true,
+              "candidate_mount": {
+                "read_only": true,
+                "target": "/candidate/adapter.py"
+              },
+              "cgroup_namespace": "private",
+              "dropped_capabilities": [
+                "ALL"
+              ],
+              "init": true,
+              "ipc": "none",
+              "log_driver": "none",
+              "memory_bytes": 268435456,
+              "memory_swap_bytes": 268435456,
+              "nano_cpus": 1000000000,
+              "network": "none",
+              "pids_limit": 64,
+              "privileged": false,
+              "read_only_root": true,
+              "runtime": {
+                "active_network_interfaces": [
+                  "lo"
+                ],
+                "candidate_read_only": true,
+                "capabilities": {
+                  "CapBnd": 0,
+                  "CapEff": 0,
+                  "CapPrm": 0
+                },
+                "gid": 65532,
+                "network_interfaces": [
+                  "erspan0",
+                  "gre0",
+                  "gretap0",
+                  "ip6_vti0",
+                  "ip6gre0",
+                  "ip6tnl0",
+                  "ip_vti0",
+                  "lo",
+                  "sit0",
+                  "tunl0"
+                ],
+                "no_new_privileges": true,
+                "root_read_only": true,
+                "routed_network_interfaces": [
+                  "lo"
+                ],
+                "scratch_flags": [
+                  "nodev",
+                  "noexec",
+                  "nosuid",
+                  "relatime",
+                  "rw",
+                  "size=16384k"
+                ],
+                "scratch_fs": "tmpfs",
+                "seccomp_mode": 2,
+                "uid": 65532
+              },
+              "scratch": {
+                "/tmp": "rw,noexec,nosuid,nodev,size=16777216,mode=1777"
+              },
+              "security_options": [
+                "no-new-privileges"
+              ],
+              "user": "65532:65532"
+            },
+            "log": "{\"candidate_sha256\": \"72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe\", \"isolation\": {\"active_network_interfaces\": [\"lo\"], \"candidate_read_only\": true, \"capabilities\": {\"CapBnd\": 0, \"CapEff\": 0, \"CapPrm\": 0}, \"gid\": 65532, \"network_interfaces\": [\"erspan0\", \"gre0\", \"gretap0\", \"ip6_vti0\", \"ip6gre0\", \"ip6tnl0\", \"ip_vti0\", \"lo\", \"sit0\", \"tunl0\"], \"no_new_privileges\": true, \"root_read_only\": true, \"routed_network_interfaces\": [\"lo\"], \"scratch_flags\": [\"nodev\", \"noexec\", \"nosuid\", \"relatime\", \"rw\", \"size=16384k\"], \"scratch_fs\": \"tmpfs\", \"seccomp_mode\": 2, \"uid\": 65532}, \"test_bundle_sha256\": \"58303db1b6ee540194ca881555fc8508367c42c58518e1aedf1fe4652d82a729\", \"tests\": [{\"evidence\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}, \"name\": \"provider_v1_contract\", \"passed\": true}, {\"evidence\": {\"amount\": 100, \"payment_id\": \"demo-001\"}, \"name\": \"provider_v2_contract\", \"passed\": true}, {\"evidence\": {\"payment\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}}, \"name\": \"legacy_v1_canonical_output\", \"passed\": true}, {\"evidence\": {\"args\": [\"transaction_id\"], \"error\": \"KeyError\"}, \"name\": \"legacy_v2_missing_field\", \"passed\": true}, {\"evidence\": {\"payment\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}}, \"name\": \"candidate_v2_canonical_output\", \"passed\": true}]}\n",
+            "output_truncated": false,
+            "status": "passed",
+            "test_bundle_sha256": "58303db1b6ee540194ca881555fc8508367c42c58518e1aedf1fe4652d82a729",
+            "tests": [
+              {
+                "evidence": {
+                  "amount": 100,
+                  "transaction_id": "demo-001"
+                },
+                "name": "provider_v1_contract",
+                "passed": true
+              },
+              {
+                "evidence": {
+                  "amount": 100,
+                  "payment_id": "demo-001"
+                },
+                "name": "provider_v2_contract",
+                "passed": true
+              },
+              {
+                "evidence": {
+                  "payment": {
+                    "amount": 100,
+                    "transaction_id": "demo-001"
+                  }
+                },
+                "name": "legacy_v1_canonical_output",
+                "passed": true
+              },
+              {
+                "evidence": {
+                  "args": [
+                    "transaction_id"
+                  ],
+                  "error": "KeyError"
+                },
+                "name": "legacy_v2_missing_field",
+                "passed": true
+              },
+              {
+                "evidence": {
+                  "payment": {
+                    "amount": 100,
+                    "transaction_id": "demo-001"
+                  }
+                },
+                "name": "candidate_v2_canonical_output",
+                "passed": true
+              }
+            ]
+          },
+          "test_bundle_sha256": "58303db1b6ee540194ca881555fc8508367c42c58518e1aedf1fe4652d82a729"
+        }
+      }
+    ],
+    "changes": [
+      {
+        "classification": "potentially_breaking",
+        "evidence": {
+          "new_required": true,
+          "old_allows_extra": false
+        },
+        "field": [
+          "payment_id"
+        ],
+        "id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+        "kind": "response_field_added",
+        "media_type": "application/json",
+        "new_pointer": "/components/schemas/PaymentV2/properties/payment_id",
+        "old_pointer": null,
+        "operation": [
+          "GET",
+          "/payments/demo-001"
+        ],
+        "section": "response",
+        "status": "200"
+      },
+      {
+        "classification": "breaking",
+        "evidence": {
+          "old_required": true
+        },
+        "field": [
+          "transaction_id"
+        ],
+        "id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+        "kind": "response_field_removed",
+        "media_type": "application/json",
+        "new_pointer": null,
+        "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+        "operation": [
+          "GET",
+          "/payments/demo-001"
+        ],
+        "section": "response",
+        "status": "200"
+      }
+    ],
+    "created_at": "2026-12-01T18:39:05.207275Z",
+    "id": "a8bea41b-6c68-4e24-aaef-4bd2c915cee0",
+    "impacts": [
+      {
+        "change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+        "evidence": "This change requires consumer review",
+        "expression": null,
+        "line": null,
+        "reason": "unsupported_impact_kind",
+        "relative_path": null,
+        "status": "unknown"
+      },
+      {
+        "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+        "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+        "expression": "payload[\"transaction_id\"]",
+        "line": 18,
+        "reason": "literal_dictionary_subscript",
+        "relative_path": "demo/consumer/adapter.py",
+        "status": "observed"
+      }
+    ],
+    "mutations": [],
+    "old_contract": {
+      "api_version": "1.0.0",
+      "openapi_version": "3.0.3",
+      "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+    },
+    "old_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+    "repair_attempts": [
+      {
+        "candidate_id": "9b4b105c-74d6-44c2-8502-3923dfbb0582",
+        "finished_at": "2026-12-01T18:39:08.272446Z",
+        "id": "4590795a-eb7e-45d6-8f48-385c628525fc",
+        "number": 1,
+        "started_at": "2026-12-01T18:39:05.231025Z",
+        "status": "PASSED"
+      }
+    ],
+    "scenario_id": "payment-id-rename",
+    "state": "AWAITING_APPROVAL",
+    "target_contract": {
+      "api_version": "2.0.0",
+      "openapi_version": "3.0.3",
+      "sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+    },
+    "target_sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2",
+    "updated_at": "2026-12-01T18:39:08.272494Z",
+    "version": 5
+  }
+}

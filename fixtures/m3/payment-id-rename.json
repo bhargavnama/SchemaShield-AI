@@ -1,0 +1,11 @@
+{
+  "scenario_id": "payment-id-rename",
+  "method": "GET",
+  "path": "/payments/demo-001",
+  "status": "200",
+  "media_type": "application/json",
+  "old_field": "transaction_id",
+  "new_field": "payment_id",
+  "old_contract_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+  "target_contract_sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+}

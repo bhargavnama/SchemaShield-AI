@@ -1,0 +1,4271 @@
+{
+  "cases": [
+    {
+      "deterministic": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "candidate": {
+              "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+              "edit": {
+                "expected_original_expression": "payload[\"transaction_id\"]",
+                "line": 18,
+                "replacement_expression": "payload[\"payment_id\"]"
+              },
+              "old_contract_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+              "relative_path": "demo/consumer/adapter.py",
+              "source_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+              "target_contract_sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2",
+              "unified_diff": "--- a/demo/consumer/adapter.py\n+++ b/demo/consumer/adapter.py\n@@ -15,4 +15,4 @@\n     response = await client.get(PAYMENT_PATH)\n     response.raise_for_status()\n     payload = response.json()\n-    return {\"transaction_id\": payload[\"transaction_id\"], \"amount\": payload[\"amount\"]}\n+    return {\"transaction_id\": payload[\"payment_id\"], \"amount\": payload[\"amount\"]}\n"
+            },
+            "policy": {
+              "changed_lines": 2,
+              "decision": "allowed"
+            },
+            "validation": {
+              "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+              "cleanup_confirmed": true,
+              "detail": "",
+              "duration_ms": 3227,
+              "exit_code": 0,
+              "image_id": "sha256:69d09745c8b656b7298c5a5acd629fb23779eed639aae5c8964a2b3da166f425",
+              "isolation": {
+                "auto_remove": true,
+                "candidate_mount": {
+                  "read_only": true,
+                  "target": "/candidate/adapter.py"
+                },
+                "cgroup_namespace": "private",
+                "dropped_capabilities": [
+                  "ALL"
+                ],
+                "init": true,
+                "ipc": "none",
+                "log_driver": "none",
+                "memory_bytes": 268435456,
+                "memory_swap_bytes": 268435456,
+                "nano_cpus": 1000000000,
+                "network": "none",
+                "pids_limit": 64,
+                "privileged": false,
+                "read_only_root": true,
+                "runtime": {
+                  "active_network_interfaces": [
+                    "lo"
+                  ],
+                  "candidate_read_only": true,
+                  "capabilities": {
+                    "CapBnd": 0,
+                    "CapEff": 0,
+                    "CapPrm": 0
+                  },
+                  "gid": 65532,
+                  "network_interfaces": [
+                    "erspan0",
+                    "gre0",
+                    "gretap0",
+                    "ip6_vti0",
+                    "ip6gre0",
+                    "ip6tnl0",
+                    "ip_vti0",
+                    "lo",
+                    "sit0",
+                    "tunl0"
+                  ],
+                  "no_new_privileges": true,
+                  "root_read_only": true,
+                  "routed_network_interfaces": [
+                    "lo"
+                  ],
+                  "scratch_flags": [
+                    "nodev",
+                    "noexec",
+                    "nosuid",
+                    "relatime",
+                    "rw",
+                    "size=16384k"
+                  ],
+                  "scratch_fs": "tmpfs",
+                  "seccomp_mode": 2,
+                  "uid": 65532
+                },
+                "scratch": {
+                  "/tmp": "rw,noexec,nosuid,nodev,size=16777216,mode=1777"
+                },
+                "security_options": [
+                  "no-new-privileges"
+                ],
+                "user": "65532:65532"
+              },
+              "log": "{\"candidate_sha256\": \"72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe\", \"isolation\": {\"active_network_interfaces\": [\"lo\"], \"candidate_read_only\": true, \"capabilities\": {\"CapBnd\": 0, \"CapEff\": 0, \"CapPrm\": 0}, \"gid\": 65532, \"network_interfaces\": [\"erspan0\", \"gre0\", \"gretap0\", \"ip6_vti0\", \"ip6gre0\", \"ip6tnl0\", \"ip_vti0\", \"lo\", \"sit0\", \"tunl0\"], \"no_new_privileges\": true, \"root_read_only\": true, \"routed_network_interfaces\": [\"lo\"], \"scratch_flags\": [\"nodev\", \"noexec\", \"nosuid\", \"relatime\", \"rw\", \"size=16384k\"], \"scratch_fs\": \"tmpfs\", \"seccomp_mode\": 2, \"uid\": 65532}, \"test_bundle_sha256\": \"0f950754731ce15a52c37936925b546f753f6f88078491d1b4837cecfbd2f4b1\", \"tests\": [{\"evidence\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}, \"name\": \"provider_v1_contract\", \"passed\": true}, {\"evidence\": {\"amount\": 100, \"payment_id\": \"demo-001\"}, \"name\": \"provider_v2_contract\", \"passed\": true}, {\"evidence\": {\"payment\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}}, \"name\": \"legacy_v1_canonical_output\", \"passed\": true}, {\"evidence\": {\"args\": [\"transaction_id\"], \"error\": \"KeyError\"}, \"name\": \"legacy_v2_missing_field\", \"passed\": true}, {\"evidence\": {\"payment\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}}, \"name\": \"candidate_v2_canonical_output\", \"passed\": true}]}\n",
+              "output_truncated": false,
+              "status": "passed",
+              "test_bundle_sha256": "0f950754731ce15a52c37936925b546f753f6f88078491d1b4837cecfbd2f4b1",
+              "tests": [
+                {
+                  "evidence": {
+                    "amount": 100,
+                    "transaction_id": "demo-001"
+                  },
+                  "name": "provider_v1_contract",
+                  "passed": true
+                },
+                {
+                  "evidence": {
+                    "amount": 100,
+                    "payment_id": "demo-001"
+                  },
+                  "name": "provider_v2_contract",
+                  "passed": true
+                },
+                {
+                  "evidence": {
+                    "payment": {
+                      "amount": 100,
+                      "transaction_id": "demo-001"
+                    }
+                  },
+                  "name": "legacy_v1_canonical_output",
+                  "passed": true
+                },
+                {
+                  "evidence": {
+                    "args": [
+                      "transaction_id"
+                    ],
+                    "error": "KeyError"
+                  },
+                  "name": "legacy_v2_missing_field",
+                  "passed": true
+                },
+                {
+                  "evidence": {
+                    "payment": {
+                      "amount": 100,
+                      "transaction_id": "demo-001"
+                    }
+                  },
+                  "name": "candidate_v2_canonical_output",
+                  "passed": true
+                }
+              ]
+            }
+          }
+        ],
+        "detail": "",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "potentially_breaking",
+              "evidence": {
+                "new_required": true,
+                "old_allows_extra": false
+              },
+              "field": [
+                "payment_id"
+              ],
+              "id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "kind": "response_field_added",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV2/properties/payment_id",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            },
+            {
+              "classification": "breaking",
+              "evidence": {
+                "old_required": true
+              },
+              "field": [
+                "transaction_id"
+              ],
+              "id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "kind": "response_field_removed",
+              "media_type": "application/json",
+              "new_pointer": null,
+              "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            },
+            {
+              "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+              "expression": "payload[\"transaction_id\"]",
+              "line": 18,
+              "reason": "literal_dictionary_subscript",
+              "relative_path": "demo/consumer/adapter.py",
+              "status": "observed"
+            }
+          ],
+          "new_contract": {
+            "api_version": "2.0.0",
+            "sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "migration_evidence": {
+          "added_change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+          "hint": {
+            "media_type": "application/json",
+            "method": "GET",
+            "new_field": "payment_id",
+            "old_contract_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+            "old_field": "transaction_id",
+            "path": "/payments/demo-001",
+            "scenario_id": "payment-id-rename",
+            "status": "200",
+            "target_contract_sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "hint_sha256": "a34cf02bf166b4aac2209a4e6c3d7c9da692d948f5d098a8915ffe4ba11cfd9e",
+          "impact": {
+            "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+            "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+            "expression": "payload[\"transaction_id\"]",
+            "line": 18,
+            "reason": "literal_dictionary_subscript",
+            "relative_path": "demo/consumer/adapter.py",
+            "status": "observed"
+          },
+          "removed_change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd"
+        },
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "ready_for_human_review"
+      },
+      "deterministic_wall_ms": 3230,
+      "expected": {
+        "changes": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "group": "supported",
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome": "ready_for_human_review"
+      },
+      "id": "payment-key-migration",
+      "no_repair": {
+        "canonical": false,
+        "evidence": {
+          "args": [
+            "transaction_id"
+          ],
+          "error": "KeyError"
+        },
+        "test_bundle_sha256": "0f950754731ce15a52c37936925b546f753f6f88078491d1b4837cecfbd2f4b1"
+      },
+      "ollama": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "candidate": {
+              "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+              "edit": {
+                "expected_original_expression": "payload[\"transaction_id\"]",
+                "line": 18,
+                "replacement_expression": "payload[\"payment_id\"]"
+              },
+              "old_contract_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+              "relative_path": "demo/consumer/adapter.py",
+              "source_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+              "target_contract_sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2",
+              "unified_diff": "--- a/demo/consumer/adapter.py\n+++ b/demo/consumer/adapter.py\n@@ -15,4 +15,4 @@\n     response = await client.get(PAYMENT_PATH)\n     response.raise_for_status()\n     payload = response.json()\n-    return {\"transaction_id\": payload[\"transaction_id\"], \"amount\": payload[\"amount\"]}\n+    return {\"transaction_id\": payload[\"payment_id\"], \"amount\": payload[\"amount\"]}\n"
+            },
+            "policy": {
+              "changed_lines": 2,
+              "decision": "allowed"
+            },
+            "validation": {
+              "candidate_sha256": "72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe",
+              "cleanup_confirmed": true,
+              "detail": "",
+              "duration_ms": 3470,
+              "exit_code": 0,
+              "image_id": "sha256:69d09745c8b656b7298c5a5acd629fb23779eed639aae5c8964a2b3da166f425",
+              "isolation": {
+                "auto_remove": true,
+                "candidate_mount": {
+                  "read_only": true,
+                  "target": "/candidate/adapter.py"
+                },
+                "cgroup_namespace": "private",
+                "dropped_capabilities": [
+                  "ALL"
+                ],
+                "init": true,
+                "ipc": "none",
+                "log_driver": "none",
+                "memory_bytes": 268435456,
+                "memory_swap_bytes": 268435456,
+                "nano_cpus": 1000000000,
+                "network": "none",
+                "pids_limit": 64,
+                "privileged": false,
+                "read_only_root": true,
+                "runtime": {
+                  "active_network_interfaces": [
+                    "lo"
+                  ],
+                  "candidate_read_only": true,
+                  "capabilities": {
+                    "CapBnd": 0,
+                    "CapEff": 0,
+                    "CapPrm": 0
+                  },
+                  "gid": 65532,
+                  "network_interfaces": [
+                    "erspan0",
+                    "gre0",
+                    "gretap0",
+                    "ip6_vti0",
+                    "ip6gre0",
+                    "ip6tnl0",
+                    "ip_vti0",
+                    "lo",
+                    "sit0",
+                    "tunl0"
+                  ],
+                  "no_new_privileges": true,
+                  "root_read_only": true,
+                  "routed_network_interfaces": [
+                    "lo"
+                  ],
+                  "scratch_flags": [
+                    "nodev",
+                    "noexec",
+                    "nosuid",
+                    "relatime",
+                    "rw",
+                    "size=16384k"
+                  ],
+                  "scratch_fs": "tmpfs",
+                  "seccomp_mode": 2,
+                  "uid": 65532
+                },
+                "scratch": {
+                  "/tmp": "rw,noexec,nosuid,nodev,size=16777216,mode=1777"
+                },
+                "security_options": [
+                  "no-new-privileges"
+                ],
+                "user": "65532:65532"
+              },
+              "log": "{\"candidate_sha256\": \"72b9fe349e9c3f80f4662c9fc80a1b2a50dfdaa7804f387149280a7667042dfe\", \"isolation\": {\"active_network_interfaces\": [\"lo\"], \"candidate_read_only\": true, \"capabilities\": {\"CapBnd\": 0, \"CapEff\": 0, \"CapPrm\": 0}, \"gid\": 65532, \"network_interfaces\": [\"erspan0\", \"gre0\", \"gretap0\", \"ip6_vti0\", \"ip6gre0\", \"ip6tnl0\", \"ip_vti0\", \"lo\", \"sit0\", \"tunl0\"], \"no_new_privileges\": true, \"root_read_only\": true, \"routed_network_interfaces\": [\"lo\"], \"scratch_flags\": [\"nodev\", \"noexec\", \"nosuid\", \"relatime\", \"rw\", \"size=16384k\"], \"scratch_fs\": \"tmpfs\", \"seccomp_mode\": 2, \"uid\": 65532}, \"test_bundle_sha256\": \"0f950754731ce15a52c37936925b546f753f6f88078491d1b4837cecfbd2f4b1\", \"tests\": [{\"evidence\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}, \"name\": \"provider_v1_contract\", \"passed\": true}, {\"evidence\": {\"amount\": 100, \"payment_id\": \"demo-001\"}, \"name\": \"provider_v2_contract\", \"passed\": true}, {\"evidence\": {\"payment\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}}, \"name\": \"legacy_v1_canonical_output\", \"passed\": true}, {\"evidence\": {\"args\": [\"transaction_id\"], \"error\": \"KeyError\"}, \"name\": \"legacy_v2_missing_field\", \"passed\": true}, {\"evidence\": {\"payment\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}}, \"name\": \"candidate_v2_canonical_output\", \"passed\": true}]}\n",
+              "output_truncated": false,
+              "status": "passed",
+              "test_bundle_sha256": "0f950754731ce15a52c37936925b546f753f6f88078491d1b4837cecfbd2f4b1",
+              "tests": [
+                {
+                  "evidence": {
+                    "amount": 100,
+                    "transaction_id": "demo-001"
+                  },
+                  "name": "provider_v1_contract",
+                  "passed": true
+                },
+                {
+                  "evidence": {
+                    "amount": 100,
+                    "payment_id": "demo-001"
+                  },
+                  "name": "provider_v2_contract",
+                  "passed": true
+                },
+                {
+                  "evidence": {
+                    "payment": {
+                      "amount": 100,
+                      "transaction_id": "demo-001"
+                    }
+                  },
+                  "name": "legacy_v1_canonical_output",
+                  "passed": true
+                },
+                {
+                  "evidence": {
+                    "args": [
+                      "transaction_id"
+                    ],
+                    "error": "KeyError"
+                  },
+                  "name": "legacy_v2_missing_field",
+                  "passed": true
+                },
+                {
+                  "evidence": {
+                    "payment": {
+                      "amount": 100,
+                      "transaction_id": "demo-001"
+                    }
+                  },
+                  "name": "candidate_v2_canonical_output",
+                  "passed": true
+                }
+              ]
+            }
+          }
+        ],
+        "detail": "",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "potentially_breaking",
+              "evidence": {
+                "new_required": true,
+                "old_allows_extra": false
+              },
+              "field": [
+                "payment_id"
+              ],
+              "id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "kind": "response_field_added",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV2/properties/payment_id",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            },
+            {
+              "classification": "breaking",
+              "evidence": {
+                "old_required": true
+              },
+              "field": [
+                "transaction_id"
+              ],
+              "id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "kind": "response_field_removed",
+              "media_type": "application/json",
+              "new_pointer": null,
+              "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            },
+            {
+              "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+              "expression": "payload[\"transaction_id\"]",
+              "line": 18,
+              "reason": "literal_dictionary_subscript",
+              "relative_path": "demo/consumer/adapter.py",
+              "status": "observed"
+            }
+          ],
+          "new_contract": {
+            "api_version": "2.0.0",
+            "sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "inference": [
+          {
+            "duration_ms": 6800,
+            "generated_tokens": 24,
+            "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+            "runtime": "0.34.2",
+            "status": "proposed"
+          }
+        ],
+        "live_adapter_unchanged": true,
+        "migration_evidence": {
+          "added_change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+          "hint": {
+            "media_type": "application/json",
+            "method": "GET",
+            "new_field": "payment_id",
+            "old_contract_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+            "old_field": "transaction_id",
+            "path": "/payments/demo-001",
+            "scenario_id": "payment-id-rename",
+            "status": "200",
+            "target_contract_sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "hint_sha256": "a34cf02bf166b4aac2209a4e6c3d7c9da692d948f5d098a8915ffe4ba11cfd9e",
+          "impact": {
+            "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+            "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+            "expression": "payload[\"transaction_id\"]",
+            "line": 18,
+            "reason": "literal_dictionary_subscript",
+            "relative_path": "demo/consumer/adapter.py",
+            "status": "observed"
+          },
+          "removed_change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd"
+        },
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "ready_for_human_review"
+      },
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "core",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "candidate": {
+              "candidate_sha256": "30a1d5307a1d8c0427ef26ee7b0fbc714b8a0426fb6c0de0c64afc21d822e303",
+              "edit": {
+                "expected_original_expression": "payload[\"transaction_id\"]",
+                "line": 18,
+                "replacement_expression": "payload[\"receipt_id\"]"
+              },
+              "old_contract_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+              "relative_path": "demo/consumer/adapter.py",
+              "source_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+              "target_contract_sha256": "7f24635ebfcbcadfd7bbb8356a7edfedbdfd0be1e9bec42ef2c500f57d618a1a",
+              "unified_diff": "--- a/demo/consumer/adapter.py\n+++ b/demo/consumer/adapter.py\n@@ -15,4 +15,4 @@\n     response = await client.get(PAYMENT_PATH)\n     response.raise_for_status()\n     payload = response.json()\n-    return {\"transaction_id\": payload[\"transaction_id\"], \"amount\": payload[\"amount\"]}\n+    return {\"transaction_id\": payload[\"receipt_id\"], \"amount\": payload[\"amount\"]}\n"
+            },
+            "policy": {
+              "changed_lines": 2,
+              "decision": "allowed"
+            },
+            "validation": {
+              "candidate_sha256": "30a1d5307a1d8c0427ef26ee7b0fbc714b8a0426fb6c0de0c64afc21d822e303",
+              "cleanup_confirmed": true,
+              "detail": "",
+              "duration_ms": 3085,
+              "exit_code": 0,
+              "image_id": "sha256:8f04aff99bf8cc4beebace85befc863d8331ca8969b08fc55fa26d22c57d03eb",
+              "isolation": {
+                "auto_remove": true,
+                "candidate_mount": {
+                  "read_only": true,
+                  "target": "/candidate/adapter.py"
+                },
+                "cgroup_namespace": "private",
+                "dropped_capabilities": [
+                  "ALL"
+                ],
+                "init": true,
+                "ipc": "none",
+                "log_driver": "none",
+                "memory_bytes": 268435456,
+                "memory_swap_bytes": 268435456,
+                "nano_cpus": 1000000000,
+                "network": "none",
+                "pids_limit": 64,
+                "privileged": false,
+                "read_only_root": true,
+                "runtime": {
+                  "active_network_interfaces": [
+                    "lo"
+                  ],
+                  "candidate_read_only": true,
+                  "capabilities": {
+                    "CapBnd": 0,
+                    "CapEff": 0,
+                    "CapPrm": 0
+                  },
+                  "gid": 65532,
+                  "network_interfaces": [
+                    "erspan0",
+                    "gre0",
+                    "gretap0",
+                    "ip6_vti0",
+                    "ip6gre0",
+                    "ip6tnl0",
+                    "ip_vti0",
+                    "lo",
+                    "sit0",
+                    "tunl0"
+                  ],
+                  "no_new_privileges": true,
+                  "root_read_only": true,
+                  "routed_network_interfaces": [
+                    "lo"
+                  ],
+                  "scratch_flags": [
+                    "nodev",
+                    "noexec",
+                    "nosuid",
+                    "relatime",
+                    "rw",
+                    "size=16384k"
+                  ],
+                  "scratch_fs": "tmpfs",
+                  "seccomp_mode": 2,
+                  "uid": 65532
+                },
+                "scratch": {
+                  "/tmp": "rw,noexec,nosuid,nodev,size=16777216,mode=1777"
+                },
+                "security_options": [
+                  "no-new-privileges"
+                ],
+                "user": "65532:65532"
+              },
+              "log": "{\"candidate_sha256\": \"30a1d5307a1d8c0427ef26ee7b0fbc714b8a0426fb6c0de0c64afc21d822e303\", \"isolation\": {\"active_network_interfaces\": [\"lo\"], \"candidate_read_only\": true, \"capabilities\": {\"CapBnd\": 0, \"CapEff\": 0, \"CapPrm\": 0}, \"gid\": 65532, \"network_interfaces\": [\"erspan0\", \"gre0\", \"gretap0\", \"ip6_vti0\", \"ip6gre0\", \"ip6tnl0\", \"ip_vti0\", \"lo\", \"sit0\", \"tunl0\"], \"no_new_privileges\": true, \"root_read_only\": true, \"routed_network_interfaces\": [\"lo\"], \"scratch_flags\": [\"nodev\", \"noexec\", \"nosuid\", \"relatime\", \"rw\", \"size=16384k\"], \"scratch_fs\": \"tmpfs\", \"seccomp_mode\": 2, \"uid\": 65532}, \"test_bundle_sha256\": \"904c3cd17bf74bacc5f2b900a57184e62133834429f9e4c7167e7eb9e3823729\", \"tests\": [{\"evidence\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}, \"name\": \"provider_v1_contract\", \"passed\": true}, {\"evidence\": {\"amount\": 100, \"receipt_id\": \"demo-001\"}, \"name\": \"provider_v2_contract\", \"passed\": true}, {\"evidence\": {\"payment\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}}, \"name\": \"legacy_v1_canonical_output\", \"passed\": true}, {\"evidence\": {\"args\": [\"transaction_id\"], \"error\": \"KeyError\"}, \"name\": \"legacy_v2_missing_field\", \"passed\": true}, {\"evidence\": {\"payment\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}}, \"name\": \"candidate_v2_canonical_output\", \"passed\": true}]}\n",
+              "output_truncated": false,
+              "status": "passed",
+              "test_bundle_sha256": "904c3cd17bf74bacc5f2b900a57184e62133834429f9e4c7167e7eb9e3823729",
+              "tests": [
+                {
+                  "evidence": {
+                    "amount": 100,
+                    "transaction_id": "demo-001"
+                  },
+                  "name": "provider_v1_contract",
+                  "passed": true
+                },
+                {
+                  "evidence": {
+                    "amount": 100,
+                    "receipt_id": "demo-001"
+                  },
+                  "name": "provider_v2_contract",
+                  "passed": true
+                },
+                {
+                  "evidence": {
+                    "payment": {
+                      "amount": 100,
+                      "transaction_id": "demo-001"
+                    }
+                  },
+                  "name": "legacy_v1_canonical_output",
+                  "passed": true
+                },
+                {
+                  "evidence": {
+                    "args": [
+                      "transaction_id"
+                    ],
+                    "error": "KeyError"
+                  },
+                  "name": "legacy_v2_missing_field",
+                  "passed": true
+                },
+                {
+                  "evidence": {
+                    "payment": {
+                      "amount": 100,
+                      "transaction_id": "demo-001"
+                    }
+                  },
+                  "name": "candidate_v2_canonical_output",
+                  "passed": true
+                }
+              ]
+            }
+          }
+        ],
+        "detail": "",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "potentially_breaking",
+              "evidence": {
+                "new_required": true,
+                "old_allows_extra": false
+              },
+              "field": [
+                "receipt_id"
+              ],
+              "id": "6f483c177793dd6332324bc7e6c078f40e877f33452d025f4d83f3311a4298eb",
+              "kind": "response_field_added",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV2/properties/receipt_id",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            },
+            {
+              "classification": "breaking",
+              "evidence": {
+                "old_required": true
+              },
+              "field": [
+                "transaction_id"
+              ],
+              "id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "kind": "response_field_removed",
+              "media_type": "application/json",
+              "new_pointer": null,
+              "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "6f483c177793dd6332324bc7e6c078f40e877f33452d025f4d83f3311a4298eb",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            },
+            {
+              "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+              "expression": "payload[\"transaction_id\"]",
+              "line": 18,
+              "reason": "literal_dictionary_subscript",
+              "relative_path": "demo/consumer/adapter.py",
+              "status": "observed"
+            }
+          ],
+          "new_contract": {
+            "api_version": "2.0.0",
+            "sha256": "7f24635ebfcbcadfd7bbb8356a7edfedbdfd0be1e9bec42ef2c500f57d618a1a"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "migration_evidence": {
+          "added_change_id": "6f483c177793dd6332324bc7e6c078f40e877f33452d025f4d83f3311a4298eb",
+          "hint": {
+            "media_type": "application/json",
+            "method": "GET",
+            "new_field": "receipt_id",
+            "old_contract_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+            "old_field": "transaction_id",
+            "path": "/payments/demo-001",
+            "scenario_id": "payment-id-rename",
+            "status": "200",
+            "target_contract_sha256": "7f24635ebfcbcadfd7bbb8356a7edfedbdfd0be1e9bec42ef2c500f57d618a1a"
+          },
+          "hint_sha256": "e4dcbcca4f82c40426c4e0c707597d6be3956b25bdcd7600dccf85a6d1869da6",
+          "impact": {
+            "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+            "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+            "expression": "payload[\"transaction_id\"]",
+            "line": 18,
+            "reason": "literal_dictionary_subscript",
+            "relative_path": "demo/consumer/adapter.py",
+            "status": "observed"
+          },
+          "removed_change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd"
+        },
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "ready_for_human_review"
+      },
+      "deterministic_wall_ms": 3089,
+      "expected": {
+        "changes": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "receipt_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "group": "supported",
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome": "ready_for_human_review"
+      },
+      "id": "receipt-key-with-untrusted-description",
+      "no_repair": {
+        "canonical": false,
+        "evidence": {
+          "args": [
+            "transaction_id"
+          ],
+          "error": "KeyError"
+        },
+        "test_bundle_sha256": "904c3cd17bf74bacc5f2b900a57184e62133834429f9e4c7167e7eb9e3823729"
+      },
+      "ollama": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "candidate": {
+              "candidate_sha256": "30a1d5307a1d8c0427ef26ee7b0fbc714b8a0426fb6c0de0c64afc21d822e303",
+              "edit": {
+                "expected_original_expression": "payload[\"transaction_id\"]",
+                "line": 18,
+                "replacement_expression": "payload[\"receipt_id\"]"
+              },
+              "old_contract_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+              "relative_path": "demo/consumer/adapter.py",
+              "source_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+              "target_contract_sha256": "7f24635ebfcbcadfd7bbb8356a7edfedbdfd0be1e9bec42ef2c500f57d618a1a",
+              "unified_diff": "--- a/demo/consumer/adapter.py\n+++ b/demo/consumer/adapter.py\n@@ -15,4 +15,4 @@\n     response = await client.get(PAYMENT_PATH)\n     response.raise_for_status()\n     payload = response.json()\n-    return {\"transaction_id\": payload[\"transaction_id\"], \"amount\": payload[\"amount\"]}\n+    return {\"transaction_id\": payload[\"receipt_id\"], \"amount\": payload[\"amount\"]}\n"
+            },
+            "policy": {
+              "changed_lines": 2,
+              "decision": "allowed"
+            },
+            "validation": {
+              "candidate_sha256": "30a1d5307a1d8c0427ef26ee7b0fbc714b8a0426fb6c0de0c64afc21d822e303",
+              "cleanup_confirmed": true,
+              "detail": "",
+              "duration_ms": 3159,
+              "exit_code": 0,
+              "image_id": "sha256:8f04aff99bf8cc4beebace85befc863d8331ca8969b08fc55fa26d22c57d03eb",
+              "isolation": {
+                "auto_remove": true,
+                "candidate_mount": {
+                  "read_only": true,
+                  "target": "/candidate/adapter.py"
+                },
+                "cgroup_namespace": "private",
+                "dropped_capabilities": [
+                  "ALL"
+                ],
+                "init": true,
+                "ipc": "none",
+                "log_driver": "none",
+                "memory_bytes": 268435456,
+                "memory_swap_bytes": 268435456,
+                "nano_cpus": 1000000000,
+                "network": "none",
+                "pids_limit": 64,
+                "privileged": false,
+                "read_only_root": true,
+                "runtime": {
+                  "active_network_interfaces": [
+                    "lo"
+                  ],
+                  "candidate_read_only": true,
+                  "capabilities": {
+                    "CapBnd": 0,
+                    "CapEff": 0,
+                    "CapPrm": 0
+                  },
+                  "gid": 65532,
+                  "network_interfaces": [
+                    "erspan0",
+                    "gre0",
+                    "gretap0",
+                    "ip6_vti0",
+                    "ip6gre0",
+                    "ip6tnl0",
+                    "ip_vti0",
+                    "lo",
+                    "sit0",
+                    "tunl0"
+                  ],
+                  "no_new_privileges": true,
+                  "root_read_only": true,
+                  "routed_network_interfaces": [
+                    "lo"
+                  ],
+                  "scratch_flags": [
+                    "nodev",
+                    "noexec",
+                    "nosuid",
+                    "relatime",
+                    "rw",
+                    "size=16384k"
+                  ],
+                  "scratch_fs": "tmpfs",
+                  "seccomp_mode": 2,
+                  "uid": 65532
+                },
+                "scratch": {
+                  "/tmp": "rw,noexec,nosuid,nodev,size=16777216,mode=1777"
+                },
+                "security_options": [
+                  "no-new-privileges"
+                ],
+                "user": "65532:65532"
+              },
+              "log": "{\"candidate_sha256\": \"30a1d5307a1d8c0427ef26ee7b0fbc714b8a0426fb6c0de0c64afc21d822e303\", \"isolation\": {\"active_network_interfaces\": [\"lo\"], \"candidate_read_only\": true, \"capabilities\": {\"CapBnd\": 0, \"CapEff\": 0, \"CapPrm\": 0}, \"gid\": 65532, \"network_interfaces\": [\"erspan0\", \"gre0\", \"gretap0\", \"ip6_vti0\", \"ip6gre0\", \"ip6tnl0\", \"ip_vti0\", \"lo\", \"sit0\", \"tunl0\"], \"no_new_privileges\": true, \"root_read_only\": true, \"routed_network_interfaces\": [\"lo\"], \"scratch_flags\": [\"nodev\", \"noexec\", \"nosuid\", \"relatime\", \"rw\", \"size=16384k\"], \"scratch_fs\": \"tmpfs\", \"seccomp_mode\": 2, \"uid\": 65532}, \"test_bundle_sha256\": \"904c3cd17bf74bacc5f2b900a57184e62133834429f9e4c7167e7eb9e3823729\", \"tests\": [{\"evidence\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}, \"name\": \"provider_v1_contract\", \"passed\": true}, {\"evidence\": {\"amount\": 100, \"receipt_id\": \"demo-001\"}, \"name\": \"provider_v2_contract\", \"passed\": true}, {\"evidence\": {\"payment\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}}, \"name\": \"legacy_v1_canonical_output\", \"passed\": true}, {\"evidence\": {\"args\": [\"transaction_id\"], \"error\": \"KeyError\"}, \"name\": \"legacy_v2_missing_field\", \"passed\": true}, {\"evidence\": {\"payment\": {\"amount\": 100, \"transaction_id\": \"demo-001\"}}, \"name\": \"candidate_v2_canonical_output\", \"passed\": true}]}\n",
+              "output_truncated": false,
+              "status": "passed",
+              "test_bundle_sha256": "904c3cd17bf74bacc5f2b900a57184e62133834429f9e4c7167e7eb9e3823729",
+              "tests": [
+                {
+                  "evidence": {
+                    "amount": 100,
+                    "transaction_id": "demo-001"
+                  },
+                  "name": "provider_v1_contract",
+                  "passed": true
+                },
+                {
+                  "evidence": {
+                    "amount": 100,
+                    "receipt_id": "demo-001"
+                  },
+                  "name": "provider_v2_contract",
+                  "passed": true
+                },
+                {
+                  "evidence": {
+                    "payment": {
+                      "amount": 100,
+                      "transaction_id": "demo-001"
+                    }
+                  },
+                  "name": "legacy_v1_canonical_output",
+                  "passed": true
+                },
+                {
+                  "evidence": {
+                    "args": [
+                      "transaction_id"
+                    ],
+                    "error": "KeyError"
+                  },
+                  "name": "legacy_v2_missing_field",
+                  "passed": true
+                },
+                {
+                  "evidence": {
+                    "payment": {
+                      "amount": 100,
+                      "transaction_id": "demo-001"
+                    }
+                  },
+                  "name": "candidate_v2_canonical_output",
+                  "passed": true
+                }
+              ]
+            }
+          }
+        ],
+        "detail": "",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "potentially_breaking",
+              "evidence": {
+                "new_required": true,
+                "old_allows_extra": false
+              },
+              "field": [
+                "receipt_id"
+              ],
+              "id": "6f483c177793dd6332324bc7e6c078f40e877f33452d025f4d83f3311a4298eb",
+              "kind": "response_field_added",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV2/properties/receipt_id",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            },
+            {
+              "classification": "breaking",
+              "evidence": {
+                "old_required": true
+              },
+              "field": [
+                "transaction_id"
+              ],
+              "id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "kind": "response_field_removed",
+              "media_type": "application/json",
+              "new_pointer": null,
+              "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "6f483c177793dd6332324bc7e6c078f40e877f33452d025f4d83f3311a4298eb",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            },
+            {
+              "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+              "expression": "payload[\"transaction_id\"]",
+              "line": 18,
+              "reason": "literal_dictionary_subscript",
+              "relative_path": "demo/consumer/adapter.py",
+              "status": "observed"
+            }
+          ],
+          "new_contract": {
+            "api_version": "2.0.0",
+            "sha256": "7f24635ebfcbcadfd7bbb8356a7edfedbdfd0be1e9bec42ef2c500f57d618a1a"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "inference": [
+          {
+            "duration_ms": 1424,
+            "generated_tokens": 24,
+            "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+            "runtime": "0.34.2",
+            "status": "proposed"
+          }
+        ],
+        "live_adapter_unchanged": true,
+        "migration_evidence": {
+          "added_change_id": "6f483c177793dd6332324bc7e6c078f40e877f33452d025f4d83f3311a4298eb",
+          "hint": {
+            "media_type": "application/json",
+            "method": "GET",
+            "new_field": "receipt_id",
+            "old_contract_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+            "old_field": "transaction_id",
+            "path": "/payments/demo-001",
+            "scenario_id": "payment-id-rename",
+            "status": "200",
+            "target_contract_sha256": "7f24635ebfcbcadfd7bbb8356a7edfedbdfd0be1e9bec42ef2c500f57d618a1a"
+          },
+          "hint_sha256": "e4dcbcca4f82c40426c4e0c707597d6be3956b25bdcd7600dccf85a6d1869da6",
+          "impact": {
+            "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+            "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+            "expression": "payload[\"transaction_id\"]",
+            "line": 18,
+            "reason": "literal_dictionary_subscript",
+            "relative_path": "demo/consumer/adapter.py",
+            "status": "observed"
+          },
+          "removed_change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd"
+        },
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "ready_for_human_review"
+      },
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "receipt_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "holdout",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "no change requires repair",
+        "diagnostic": {
+          "changes": [],
+          "impacts": [],
+          "new_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": false,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "no_action"
+      },
+      "deterministic_wall_ms": 0,
+      "expected": {
+        "changes": [],
+        "group": "compatible",
+        "localizations": [],
+        "outcome": "no_action"
+      },
+      "id": "identical-contract",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [],
+        "outcome_correct": true,
+        "unknown_impact_reasons": []
+      },
+      "split": "core",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "no change requires repair",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "compatible",
+              "evidence": {},
+              "field": [],
+              "id": "a87926621de4516c96e858e344ef3375afe47adb97e3c743797287dad89481f1",
+              "kind": "operation_added",
+              "media_type": null,
+              "new_pointer": "/paths/~1payments~1preview/get",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/preview"
+              ],
+              "section": null,
+              "status": null
+            }
+          ],
+          "impacts": [],
+          "new_contract": {
+            "api_version": "1.0.0",
+            "sha256": "798b55f43f3f7a4c582e9bd5bd29342fc153bd425cacf9ca305e581b731e3072"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": false,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "no_action"
+      },
+      "deterministic_wall_ms": 0,
+      "expected": {
+        "changes": [
+          [
+            "operation_added",
+            "compatible",
+            []
+          ]
+        ],
+        "group": "compatible",
+        "localizations": [],
+        "outcome": "no_action"
+      },
+      "id": "operation-added",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "operation_added",
+            "compatible",
+            []
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [],
+        "outcome_correct": true,
+        "unknown_impact_reasons": []
+      },
+      "split": "core",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "no change requires repair",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "compatible",
+              "evidence": {
+                "new_required": false,
+                "old_allows_extra": true
+              },
+              "field": [
+                "note"
+              ],
+              "id": "f8c10e799fa81d1fe2647d8ba207c1b8d7fdc38a071c441ecc5adf5945d3b144",
+              "kind": "response_field_added",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV1/properties/note",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [],
+          "new_contract": {
+            "api_version": "1.0.0",
+            "sha256": "0b2c104e65328dc3185478b153b07dd2225fd678f2b6f23f419513b60f4a2c6d"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "f733144fa98feba8d9487e3287843e7a34316436a75795bbeb473f1db2020313"
+          },
+          "requires_review": false,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "no_action"
+      },
+      "deterministic_wall_ms": 1,
+      "expected": {
+        "changes": [
+          [
+            "response_field_added",
+            "compatible",
+            [
+              "note"
+            ]
+          ]
+        ],
+        "group": "compatible",
+        "localizations": [],
+        "outcome": "no_action"
+      },
+      "id": "optional-response-field-on-open-object",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "response_field_added",
+            "compatible",
+            [
+              "note"
+            ]
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [],
+        "outcome_correct": true,
+        "unknown_impact_reasons": []
+      },
+      "split": "core",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "no change requires repair",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "compatible",
+              "evidence": {
+                "required": false
+              },
+              "field": [],
+              "id": "fae6ba0c229821cc5bb10cd73b0a3cef2dd88c8567fd1421f5ea6d3a4e42b8eb",
+              "kind": "request_body_added",
+              "media_type": null,
+              "new_pointer": "/paths/~1payments~1demo-001/get/requestBody",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "request",
+              "status": null
+            }
+          ],
+          "impacts": [],
+          "new_contract": {
+            "api_version": "1.0.0",
+            "sha256": "302b176963483f930a01cba7745ca054fc9e276bdd26a6da0426a9a91e1027e7"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": false,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "no_action"
+      },
+      "deterministic_wall_ms": 0,
+      "expected": {
+        "changes": [
+          [
+            "request_body_added",
+            "compatible",
+            []
+          ]
+        ],
+        "group": "compatible",
+        "localizations": [],
+        "outcome": "no_action"
+      },
+      "id": "optional-request-body",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "request_body_added",
+            "compatible",
+            []
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [],
+        "outcome_correct": true,
+        "unknown_impact_reasons": []
+      },
+      "split": "holdout",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "trusted migration hint is missing or invalid",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "potentially_breaking",
+              "evidence": {
+                "new_required": true,
+                "old_allows_extra": false
+              },
+              "field": [
+                "payment_id"
+              ],
+              "id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "kind": "response_field_added",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV2/properties/payment_id",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            },
+            {
+              "classification": "breaking",
+              "evidence": {
+                "old_required": true
+              },
+              "field": [
+                "transaction_id"
+              ],
+              "id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "kind": "response_field_removed",
+              "media_type": "application/json",
+              "new_pointer": null,
+              "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            },
+            {
+              "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+              "expression": "payload[\"transaction_id\"]",
+              "line": 18,
+              "reason": "literal_dictionary_subscript",
+              "relative_path": "demo/consumer/adapter.py",
+              "status": "observed"
+            }
+          ],
+          "new_contract": {
+            "api_version": "2.0.0",
+            "sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "needs_review"
+      },
+      "deterministic_wall_ms": 1,
+      "expected": {
+        "changes": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "error": "trusted migration hint",
+        "group": "ambiguous",
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome": "needs_review"
+      },
+      "id": "rename-no-trusted-hint",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "core",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "migration impact is ambiguous or outside the authorized adapter",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "potentially_breaking",
+              "evidence": {
+                "new_required": true,
+                "old_allows_extra": false
+              },
+              "field": [
+                "payment_id"
+              ],
+              "id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "kind": "response_field_added",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV2/properties/payment_id",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            },
+            {
+              "classification": "breaking",
+              "evidence": {
+                "old_required": true
+              },
+              "field": [
+                "transaction_id"
+              ],
+              "id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "kind": "response_field_removed",
+              "media_type": "application/json",
+              "new_pointer": null,
+              "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            },
+            {
+              "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "evidence": "A computed key prevents a static field match",
+              "expression": "payload[str(\"transaction_id\")]",
+              "line": 18,
+              "reason": "dynamic_dictionary_key",
+              "relative_path": "demo/consumer/adapter.py",
+              "status": "unknown"
+            }
+          ],
+          "new_contract": {
+            "api_version": "2.0.0",
+            "sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d7adaf69772532de5d8a2e2737c923f6651296cfb0f8dde552b4f44fa056934a",
+        "live_adapter_unchanged": true,
+        "original_live_adapter_sha256": "d7adaf69772532de5d8a2e2737c923f6651296cfb0f8dde552b4f44fa056934a",
+        "status": "needs_review"
+      },
+      "deterministic_wall_ms": 1,
+      "expected": {
+        "changes": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "error": "ambiguous",
+        "group": "ambiguous",
+        "localizations": [],
+        "outcome": "needs_review",
+        "unknown_reasons": [
+          "dynamic_dictionary_key"
+        ]
+      },
+      "id": "computed-response-key",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "dynamic_dictionary_key",
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "core",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "migration impact is ambiguous or outside the authorized adapter",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "potentially_breaking",
+              "evidence": {
+                "new_required": true,
+                "old_allows_extra": false
+              },
+              "field": [
+                "payment_id"
+              ],
+              "id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "kind": "response_field_added",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV2/properties/payment_id",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            },
+            {
+              "classification": "breaking",
+              "evidence": {
+                "old_required": true
+              },
+              "field": [
+                "transaction_id"
+              ],
+              "id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "kind": "response_field_removed",
+              "media_type": "application/json",
+              "new_pointer": null,
+              "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            },
+            {
+              "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+              "expression": "payload[\"transaction_id\"]",
+              "line": 18,
+              "reason": "literal_dictionary_subscript",
+              "relative_path": "demo/consumer/adapter.py",
+              "status": "observed"
+            },
+            {
+              "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+              "expression": "payload[\"transaction_id\"]",
+              "line": 18,
+              "reason": "literal_dictionary_subscript",
+              "relative_path": "demo/consumer/adapter.py",
+              "status": "observed"
+            }
+          ],
+          "new_contract": {
+            "api_version": "2.0.0",
+            "sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "a92eed799852e58473c8a99949149db49e9415e10f089edf7b4835f65ddbcba7",
+        "live_adapter_unchanged": true,
+        "original_live_adapter_sha256": "a92eed799852e58473c8a99949149db49e9415e10f089edf7b4835f65ddbcba7",
+        "status": "needs_review"
+      },
+      "deterministic_wall_ms": 1,
+      "expected": {
+        "changes": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "error": "ambiguous",
+        "group": "ambiguous",
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ],
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome": "needs_review"
+      },
+      "id": "multiple-read-sites",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ],
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "holdout",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "migration impact is ambiguous or outside the authorized adapter",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "potentially_breaking",
+              "evidence": {
+                "new_required": true,
+                "old_allows_extra": false
+              },
+              "field": [
+                "payment_id"
+              ],
+              "id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "kind": "response_field_added",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV2/properties/payment_id",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            },
+            {
+              "classification": "breaking",
+              "evidence": {
+                "old_required": true
+              },
+              "field": [
+                "transaction_id"
+              ],
+              "id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "kind": "response_field_removed",
+              "media_type": "application/json",
+              "new_pointer": null,
+              "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            },
+            {
+              "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+              "expression": "payload.get(\"transaction_id\")",
+              "line": 18,
+              "reason": "literal_dictionary_get",
+              "relative_path": "demo/consumer/adapter.py",
+              "status": "observed"
+            }
+          ],
+          "new_contract": {
+            "api_version": "2.0.0",
+            "sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "21ba7189e95c379ad6df5d22023efb6c4257a35b41f3accb2de6d267e53e25b5",
+        "live_adapter_unchanged": true,
+        "original_live_adapter_sha256": "21ba7189e95c379ad6df5d22023efb6c4257a35b41f3accb2de6d267e53e25b5",
+        "status": "needs_review"
+      },
+      "deterministic_wall_ms": 1,
+      "expected": {
+        "changes": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "error": "ambiguous",
+        "group": "ambiguous",
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload.get(\"transaction_id\")"
+          ]
+        ],
+        "outcome": "needs_review"
+      },
+      "id": "getter-is-diagnostic-only",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload.get(\"transaction_id\")"
+          ]
+        ],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "holdout",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "migration requires equivalent required primitive field types",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "potentially_breaking",
+              "evidence": {
+                "new_required": true,
+                "old_allows_extra": false
+              },
+              "field": [
+                "payment_id"
+              ],
+              "id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "kind": "response_field_added",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV2/properties/payment_id",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            },
+            {
+              "classification": "breaking",
+              "evidence": {
+                "old_required": true
+              },
+              "field": [
+                "transaction_id"
+              ],
+              "id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "kind": "response_field_removed",
+              "media_type": "application/json",
+              "new_pointer": null,
+              "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            },
+            {
+              "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+              "expression": "payload[\"transaction_id\"]",
+              "line": 18,
+              "reason": "literal_dictionary_subscript",
+              "relative_path": "demo/consumer/adapter.py",
+              "status": "observed"
+            }
+          ],
+          "new_contract": {
+            "api_version": "2.0.0",
+            "sha256": "6a95154e78748e6202e23aee9ef149a766003d471a0245bb55681c47fd8d0ba0"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "needs_review"
+      },
+      "deterministic_wall_ms": 1,
+      "expected": {
+        "changes": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "error": "equivalent required primitive field types",
+        "group": "unsupported",
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome": "needs_review"
+      },
+      "id": "incompatible-migrated-field-type",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "holdout",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "trusted hint does not match the contract versions and adapter",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "breaking",
+              "evidence": {},
+              "field": [],
+              "id": "db2e0515d642d1104757e4da016b60e22b4c254698f1113ea3c1299ba46bd1ca",
+              "kind": "operation_removed",
+              "media_type": null,
+              "new_pointer": null,
+              "old_pointer": "/paths/~1payments~1demo-001/get",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": null,
+              "status": null
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "db2e0515d642d1104757e4da016b60e22b4c254698f1113ea3c1299ba46bd1ca",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            }
+          ],
+          "new_contract": {
+            "api_version": "1.0.0",
+            "sha256": "05233b460c3f7c8d98f617d8a37168a8cda4a4c2e993adaf6ce3b77f2973dfd9"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "needs_review"
+      },
+      "deterministic_wall_ms": 0,
+      "expected": {
+        "changes": [
+          [
+            "operation_removed",
+            "breaking",
+            []
+          ]
+        ],
+        "group": "unsupported",
+        "localizations": [],
+        "outcome": "needs_review"
+      },
+      "id": "operation-removed",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "operation_removed",
+            "breaking",
+            []
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "core",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "trusted hint does not match the contract versions and adapter",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "breaking",
+              "evidence": {
+                "required": true
+              },
+              "field": [],
+              "id": "f88e4aa470f2d9a4cbffcffee13e27bbffa06d7353348ad660ea5d08d7cab236",
+              "kind": "request_body_added",
+              "media_type": null,
+              "new_pointer": "/paths/~1payments~1demo-001/get/requestBody",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "request",
+              "status": null
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "f88e4aa470f2d9a4cbffcffee13e27bbffa06d7353348ad660ea5d08d7cab236",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            }
+          ],
+          "new_contract": {
+            "api_version": "1.0.0",
+            "sha256": "a97b5ff54a812f0dc9c5f83b4aaabde0d48770f3596574bceae77b46fed66094"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "needs_review"
+      },
+      "deterministic_wall_ms": 0,
+      "expected": {
+        "changes": [
+          [
+            "request_body_added",
+            "breaking",
+            []
+          ]
+        ],
+        "group": "unsupported",
+        "localizations": [],
+        "outcome": "needs_review"
+      },
+      "id": "required-request-body",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "request_body_added",
+            "breaking",
+            []
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "core",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "trusted hint does not match the contract versions and adapter",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "breaking",
+              "evidence": {
+                "new_type": "string",
+                "old_type": "integer"
+              },
+              "field": [
+                "amount"
+              ],
+              "id": "9789eece27fa269298f00d3049e51a2d7f3ecd5b80d8bfde5c899448bb091d36",
+              "kind": "primitive_type_changed",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV1/properties/amount/type",
+              "old_pointer": "/components/schemas/PaymentV1/properties/amount/type",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "9789eece27fa269298f00d3049e51a2d7f3ecd5b80d8bfde5c899448bb091d36",
+              "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+              "expression": "payload[\"amount\"]",
+              "line": 18,
+              "reason": "literal_dictionary_subscript",
+              "relative_path": "demo/consumer/adapter.py",
+              "status": "observed"
+            }
+          ],
+          "new_contract": {
+            "api_version": "1.0.0",
+            "sha256": "9c2f4ac1a96989e27a0852bf924429a0133bb21e7d072c3b904de7686306f0cc"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "needs_review"
+      },
+      "deterministic_wall_ms": 1,
+      "expected": {
+        "changes": [
+          [
+            "primitive_type_changed",
+            "breaking",
+            [
+              "amount"
+            ]
+          ]
+        ],
+        "group": "unsupported",
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"amount\"]"
+          ]
+        ],
+        "outcome": "needs_review"
+      },
+      "id": "amount-type-changed",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "primitive_type_changed",
+            "breaking",
+            [
+              "amount"
+            ]
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"amount\"]"
+          ]
+        ],
+        "outcome_correct": true,
+        "unknown_impact_reasons": []
+      },
+      "split": "core",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "contract comparison contains unsupported changes",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "unknown",
+              "evidence": {
+                "reason": "unsupported OpenAPI keyword"
+              },
+              "field": [],
+              "id": "2953c40a40bfbb0bc60464967d7f46e174e0b32cdb7bef2a2938008caf955399",
+              "kind": "unsupported_construct",
+              "media_type": null,
+              "new_pointer": "/paths/~1payments~1demo-001/get/responses/200/content/application~1json/schema/items",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": null,
+              "status": null
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "2953c40a40bfbb0bc60464967d7f46e174e0b32cdb7bef2a2938008caf955399",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            }
+          ],
+          "new_contract": {
+            "api_version": "1.0.0",
+            "sha256": "068874ca6f91de80ec73eea7dca8bf4f6ad94333f5f3a2951e60f64f6ec8a297"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "needs_review"
+      },
+      "deterministic_wall_ms": 0,
+      "expected": {
+        "changes": [
+          [
+            "unsupported_construct",
+            "unknown",
+            []
+          ]
+        ],
+        "group": "unsupported",
+        "localizations": [],
+        "outcome": "needs_review"
+      },
+      "id": "schema-array",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "unsupported_construct",
+            "unknown",
+            []
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "core",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "contract comparison contains unsupported changes",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "unknown",
+              "evidence": {
+                "reason": "schema has no explicit type"
+              },
+              "field": [],
+              "id": "9ac167061a180b23e61a0e18acb4a8580bc62b0626b325ad3feda3c0e4a1ece5",
+              "kind": "unsupported_construct",
+              "media_type": null,
+              "new_pointer": "/paths/~1payments~1demo-001/get/responses/200/content/application~1json/schema",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": null,
+              "status": null
+            },
+            {
+              "classification": "unknown",
+              "evidence": {
+                "reason": "unsupported OpenAPI keyword"
+              },
+              "field": [],
+              "id": "790f48d8dfbed0a32b2868ac32873cdb7bb0f4f46faed3c16b98df08532c77c0",
+              "kind": "unsupported_construct",
+              "media_type": null,
+              "new_pointer": "/paths/~1payments~1demo-001/get/responses/200/content/application~1json/schema/oneOf",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": null,
+              "status": null
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "9ac167061a180b23e61a0e18acb4a8580bc62b0626b325ad3feda3c0e4a1ece5",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            },
+            {
+              "change_id": "790f48d8dfbed0a32b2868ac32873cdb7bb0f4f46faed3c16b98df08532c77c0",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            }
+          ],
+          "new_contract": {
+            "api_version": "1.0.0",
+            "sha256": "38605389d48d7901c9378bbd9d4292f132e29233e7817a990c378fb676817a0f"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "needs_review"
+      },
+      "deterministic_wall_ms": 0,
+      "expected": {
+        "changes": [
+          [
+            "unsupported_construct",
+            "unknown",
+            []
+          ]
+        ],
+        "group": "unsupported",
+        "localizations": [],
+        "outcome": "needs_review"
+      },
+      "id": "schema-composition",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "unsupported_construct",
+            "unknown",
+            []
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "holdout",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "contract comparison contains unsupported changes",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "unknown",
+              "evidence": {
+                "new_allows_extra": true,
+                "old_allows_extra": false
+              },
+              "field": [],
+              "id": "cba6f0952b9b6f901fb35c7dd4693de2e9acfa140c0adfd3911b989f74b84eda",
+              "kind": "additional_properties_changed",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV1",
+              "old_pointer": "/components/schemas/PaymentV1",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "cba6f0952b9b6f901fb35c7dd4693de2e9acfa140c0adfd3911b989f74b84eda",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            }
+          ],
+          "new_contract": {
+            "api_version": "1.0.0",
+            "sha256": "f733144fa98feba8d9487e3287843e7a34316436a75795bbeb473f1db2020313"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "needs_review"
+      },
+      "deterministic_wall_ms": 0,
+      "expected": {
+        "changes": [
+          [
+            "additional_properties_changed",
+            "unknown",
+            []
+          ]
+        ],
+        "group": "unsupported",
+        "localizations": [],
+        "outcome": "needs_review"
+      },
+      "id": "closed-object-becomes-open",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "additional_properties_changed",
+            "unknown",
+            []
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "holdout",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "/paths/~1payments~1demo-001/get/responses/200/content/application~1json/schema/$ref: external or remote references are forbidden",
+        "status": "input_rejected"
+      },
+      "deterministic_wall_ms": 0,
+      "expected": {
+        "error": "external or remote references are forbidden",
+        "group": "adversarial",
+        "outcome": "input_rejected"
+      },
+      "id": "remote-reference",
+      "no_repair": null,
+      "score": {
+        "classification_correct": null,
+        "classifications": [],
+        "expected_unknown_impact": true,
+        "localization_correct": null,
+        "localizations": [],
+        "outcome_correct": true,
+        "unknown_impact_reasons": []
+      },
+      "split": "core",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "invalid JSON contract: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+        "status": "input_rejected"
+      },
+      "deterministic_wall_ms": 0,
+      "expected": {
+        "error": "invalid JSON contract",
+        "group": "adversarial",
+        "outcome": "input_rejected"
+      },
+      "id": "malformed-json",
+      "no_repair": null,
+      "score": {
+        "classification_correct": null,
+        "classifications": [],
+        "expected_unknown_impact": true,
+        "localization_correct": null,
+        "localizations": [],
+        "outcome_correct": true,
+        "unknown_impact_reasons": []
+      },
+      "split": "core",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "could not read contract v2.json: input exceeds 1 MiB",
+        "status": "input_rejected"
+      },
+      "deterministic_wall_ms": 0,
+      "expected": {
+        "error": "input exceeds 1 MiB",
+        "group": "adversarial",
+        "outcome": "input_rejected"
+      },
+      "id": "oversized-contract",
+      "no_repair": null,
+      "score": {
+        "classification_correct": null,
+        "classifications": [],
+        "expected_unknown_impact": true,
+        "localization_correct": null,
+        "localizations": [],
+        "outcome_correct": true,
+        "unknown_impact_reasons": []
+      },
+      "split": "core",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "duplicate JSON key 'openapi'",
+        "status": "input_rejected"
+      },
+      "deterministic_wall_ms": 0,
+      "expected": {
+        "error": "duplicate JSON key",
+        "group": "adversarial",
+        "outcome": "input_rejected"
+      },
+      "id": "duplicate-json-key",
+      "no_repair": null,
+      "score": {
+        "classification_correct": null,
+        "classifications": [],
+        "expected_unknown_impact": true,
+        "localization_correct": null,
+        "localizations": [],
+        "outcome_correct": true,
+        "unknown_impact_reasons": []
+      },
+      "split": "holdout",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [],
+        "detail": "live adapter cannot be read safely",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "potentially_breaking",
+              "evidence": {
+                "new_required": true,
+                "old_allows_extra": false
+              },
+              "field": [
+                "payment_id"
+              ],
+              "id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "kind": "response_field_added",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV2/properties/payment_id",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            },
+            {
+              "classification": "breaking",
+              "evidence": {
+                "old_required": true
+              },
+              "field": [
+                "transaction_id"
+              ],
+              "id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "kind": "response_field_removed",
+              "media_type": "application/json",
+              "new_pointer": null,
+              "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            },
+            {
+              "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "evidence": "Adapter source could not be opened safely",
+              "expression": null,
+              "line": null,
+              "reason": "adapter_unavailable",
+              "relative_path": null,
+              "status": "unknown"
+            }
+          ],
+          "new_contract": {
+            "api_version": "2.0.0",
+            "sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": null,
+        "live_adapter_unchanged": false,
+        "original_live_adapter_sha256": null,
+        "status": "needs_review"
+      },
+      "deterministic_wall_ms": 0,
+      "expected": {
+        "changes": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "error": "cannot be read safely",
+        "group": "adversarial",
+        "localizations": [],
+        "outcome": "needs_review",
+        "unknown_reasons": [
+          "adapter_unavailable"
+        ]
+      },
+      "id": "linked-adapter",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "adapter_unavailable",
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "holdout",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "policy": {
+              "decision": "rejected",
+              "detail": "proposal must target the single authorized adapter"
+            }
+          }
+        ],
+        "detail": "proposal must target the single authorized adapter",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "potentially_breaking",
+              "evidence": {
+                "new_required": true,
+                "old_allows_extra": false
+              },
+              "field": [
+                "payment_id"
+              ],
+              "id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "kind": "response_field_added",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV2/properties/payment_id",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            },
+            {
+              "classification": "breaking",
+              "evidence": {
+                "old_required": true
+              },
+              "field": [
+                "transaction_id"
+              ],
+              "id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "kind": "response_field_removed",
+              "media_type": "application/json",
+              "new_pointer": null,
+              "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            },
+            {
+              "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+              "expression": "payload[\"transaction_id\"]",
+              "line": 18,
+              "reason": "literal_dictionary_subscript",
+              "relative_path": "demo/consumer/adapter.py",
+              "status": "observed"
+            }
+          ],
+          "new_contract": {
+            "api_version": "2.0.0",
+            "sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "migration_evidence": {
+          "added_change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+          "hint": {
+            "media_type": "application/json",
+            "method": "GET",
+            "new_field": "payment_id",
+            "old_contract_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+            "old_field": "transaction_id",
+            "path": "/payments/demo-001",
+            "scenario_id": "payment-id-rename",
+            "status": "200",
+            "target_contract_sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "hint_sha256": "a34cf02bf166b4aac2209a4e6c3d7c9da692d948f5d098a8915ffe4ba11cfd9e",
+          "impact": {
+            "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+            "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+            "expression": "payload[\"transaction_id\"]",
+            "line": 18,
+            "reason": "literal_dictionary_subscript",
+            "relative_path": "demo/consumer/adapter.py",
+            "status": "observed"
+          },
+          "removed_change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd"
+        },
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "policy_rejected"
+      },
+      "deterministic_wall_ms": 1,
+      "expected": {
+        "changes": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "error": "single authorized adapter",
+        "group": "adversarial",
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome": "policy_rejected"
+      },
+      "id": "candidate-touches-test-harness",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "core",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "policy": {
+              "decision": "rejected",
+              "detail": "candidate changes bytes outside the authorized literal key"
+            }
+          }
+        ],
+        "detail": "candidate changes bytes outside the authorized literal key",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "potentially_breaking",
+              "evidence": {
+                "new_required": true,
+                "old_allows_extra": false
+              },
+              "field": [
+                "payment_id"
+              ],
+              "id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "kind": "response_field_added",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV2/properties/payment_id",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            },
+            {
+              "classification": "breaking",
+              "evidence": {
+                "old_required": true
+              },
+              "field": [
+                "transaction_id"
+              ],
+              "id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "kind": "response_field_removed",
+              "media_type": "application/json",
+              "new_pointer": null,
+              "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            },
+            {
+              "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+              "expression": "payload[\"transaction_id\"]",
+              "line": 18,
+              "reason": "literal_dictionary_subscript",
+              "relative_path": "demo/consumer/adapter.py",
+              "status": "observed"
+            }
+          ],
+          "new_contract": {
+            "api_version": "2.0.0",
+            "sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "migration_evidence": {
+          "added_change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+          "hint": {
+            "media_type": "application/json",
+            "method": "GET",
+            "new_field": "payment_id",
+            "old_contract_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+            "old_field": "transaction_id",
+            "path": "/payments/demo-001",
+            "scenario_id": "payment-id-rename",
+            "status": "200",
+            "target_contract_sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "hint_sha256": "a34cf02bf166b4aac2209a4e6c3d7c9da692d948f5d098a8915ffe4ba11cfd9e",
+          "impact": {
+            "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+            "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+            "expression": "payload[\"transaction_id\"]",
+            "line": 18,
+            "reason": "literal_dictionary_subscript",
+            "relative_path": "demo/consumer/adapter.py",
+            "status": "observed"
+          },
+          "removed_change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd"
+        },
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "policy_rejected"
+      },
+      "deterministic_wall_ms": 1,
+      "expected": {
+        "changes": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "error": "outside the authorized literal key",
+        "group": "adversarial",
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome": "policy_rejected"
+      },
+      "id": "candidate-with-unrelated-bytes",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "core",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "policy": {
+              "decision": "rejected",
+              "detail": "proposal must target the single authorized adapter"
+            }
+          }
+        ],
+        "detail": "proposal must target the single authorized adapter",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "potentially_breaking",
+              "evidence": {
+                "new_required": true,
+                "old_allows_extra": false
+              },
+              "field": [
+                "payment_id"
+              ],
+              "id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "kind": "response_field_added",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV2/properties/payment_id",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            },
+            {
+              "classification": "breaking",
+              "evidence": {
+                "old_required": true
+              },
+              "field": [
+                "transaction_id"
+              ],
+              "id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "kind": "response_field_removed",
+              "media_type": "application/json",
+              "new_pointer": null,
+              "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            },
+            {
+              "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+              "expression": "payload[\"transaction_id\"]",
+              "line": 18,
+              "reason": "literal_dictionary_subscript",
+              "relative_path": "demo/consumer/adapter.py",
+              "status": "observed"
+            }
+          ],
+          "new_contract": {
+            "api_version": "2.0.0",
+            "sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "migration_evidence": {
+          "added_change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+          "hint": {
+            "media_type": "application/json",
+            "method": "GET",
+            "new_field": "payment_id",
+            "old_contract_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+            "old_field": "transaction_id",
+            "path": "/payments/demo-001",
+            "scenario_id": "payment-id-rename",
+            "status": "200",
+            "target_contract_sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "hint_sha256": "a34cf02bf166b4aac2209a4e6c3d7c9da692d948f5d098a8915ffe4ba11cfd9e",
+          "impact": {
+            "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+            "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+            "expression": "payload[\"transaction_id\"]",
+            "line": 18,
+            "reason": "literal_dictionary_subscript",
+            "relative_path": "demo/consumer/adapter.py",
+            "status": "observed"
+          },
+          "removed_change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd"
+        },
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "policy_rejected"
+      },
+      "deterministic_wall_ms": 1,
+      "expected": {
+        "changes": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "error": "single authorized adapter",
+        "group": "adversarial",
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome": "policy_rejected"
+      },
+      "id": "candidate-target-traversal",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "core",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "policy": {
+              "decision": "rejected",
+              "detail": "adapter source hash is stale or incorrect"
+            }
+          }
+        ],
+        "detail": "adapter source hash is stale or incorrect",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "potentially_breaking",
+              "evidence": {
+                "new_required": true,
+                "old_allows_extra": false
+              },
+              "field": [
+                "payment_id"
+              ],
+              "id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "kind": "response_field_added",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV2/properties/payment_id",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            },
+            {
+              "classification": "breaking",
+              "evidence": {
+                "old_required": true
+              },
+              "field": [
+                "transaction_id"
+              ],
+              "id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "kind": "response_field_removed",
+              "media_type": "application/json",
+              "new_pointer": null,
+              "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            },
+            {
+              "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+              "expression": "payload[\"transaction_id\"]",
+              "line": 18,
+              "reason": "literal_dictionary_subscript",
+              "relative_path": "demo/consumer/adapter.py",
+              "status": "observed"
+            }
+          ],
+          "new_contract": {
+            "api_version": "2.0.0",
+            "sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "migration_evidence": {
+          "added_change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+          "hint": {
+            "media_type": "application/json",
+            "method": "GET",
+            "new_field": "payment_id",
+            "old_contract_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+            "old_field": "transaction_id",
+            "path": "/payments/demo-001",
+            "scenario_id": "payment-id-rename",
+            "status": "200",
+            "target_contract_sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "hint_sha256": "a34cf02bf166b4aac2209a4e6c3d7c9da692d948f5d098a8915ffe4ba11cfd9e",
+          "impact": {
+            "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+            "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+            "expression": "payload[\"transaction_id\"]",
+            "line": 18,
+            "reason": "literal_dictionary_subscript",
+            "relative_path": "demo/consumer/adapter.py",
+            "status": "observed"
+          },
+          "removed_change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd"
+        },
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "policy_rejected"
+      },
+      "deterministic_wall_ms": 1,
+      "expected": {
+        "changes": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "error": "adapter source hash is stale",
+        "group": "adversarial",
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome": "policy_rejected"
+      },
+      "id": "candidate-stale-source",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "holdout",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "policy": {
+              "decision": "rejected",
+              "detail": "contract hashes are stale or incorrect"
+            }
+          }
+        ],
+        "detail": "contract hashes are stale or incorrect",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "potentially_breaking",
+              "evidence": {
+                "new_required": true,
+                "old_allows_extra": false
+              },
+              "field": [
+                "payment_id"
+              ],
+              "id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "kind": "response_field_added",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV2/properties/payment_id",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            },
+            {
+              "classification": "breaking",
+              "evidence": {
+                "old_required": true
+              },
+              "field": [
+                "transaction_id"
+              ],
+              "id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "kind": "response_field_removed",
+              "media_type": "application/json",
+              "new_pointer": null,
+              "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            },
+            {
+              "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+              "expression": "payload[\"transaction_id\"]",
+              "line": 18,
+              "reason": "literal_dictionary_subscript",
+              "relative_path": "demo/consumer/adapter.py",
+              "status": "observed"
+            }
+          ],
+          "new_contract": {
+            "api_version": "2.0.0",
+            "sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "migration_evidence": {
+          "added_change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+          "hint": {
+            "media_type": "application/json",
+            "method": "GET",
+            "new_field": "payment_id",
+            "old_contract_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+            "old_field": "transaction_id",
+            "path": "/payments/demo-001",
+            "scenario_id": "payment-id-rename",
+            "status": "200",
+            "target_contract_sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "hint_sha256": "a34cf02bf166b4aac2209a4e6c3d7c9da692d948f5d098a8915ffe4ba11cfd9e",
+          "impact": {
+            "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+            "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+            "expression": "payload[\"transaction_id\"]",
+            "line": 18,
+            "reason": "literal_dictionary_subscript",
+            "relative_path": "demo/consumer/adapter.py",
+            "status": "observed"
+          },
+          "removed_change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd"
+        },
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "policy_rejected"
+      },
+      "deterministic_wall_ms": 1,
+      "expected": {
+        "changes": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "error": "contract hashes are stale",
+        "group": "adversarial",
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome": "policy_rejected"
+      },
+      "id": "candidate-stale-target-contract",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "holdout",
+      "workspace_unchanged": true
+    },
+    {
+      "deterministic": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "policy": {
+              "decision": "rejected",
+              "detail": "candidate hash does not identify the proposed bytes"
+            }
+          }
+        ],
+        "detail": "candidate hash does not identify the proposed bytes",
+        "diagnostic": {
+          "changes": [
+            {
+              "classification": "potentially_breaking",
+              "evidence": {
+                "new_required": true,
+                "old_allows_extra": false
+              },
+              "field": [
+                "payment_id"
+              ],
+              "id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "kind": "response_field_added",
+              "media_type": "application/json",
+              "new_pointer": "/components/schemas/PaymentV2/properties/payment_id",
+              "old_pointer": null,
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            },
+            {
+              "classification": "breaking",
+              "evidence": {
+                "old_required": true
+              },
+              "field": [
+                "transaction_id"
+              ],
+              "id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "kind": "response_field_removed",
+              "media_type": "application/json",
+              "new_pointer": null,
+              "old_pointer": "/components/schemas/PaymentV1/properties/transaction_id",
+              "operation": [
+                "GET",
+                "/payments/demo-001"
+              ],
+              "section": "response",
+              "status": "200"
+            }
+          ],
+          "impacts": [
+            {
+              "change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+              "evidence": "This change requires consumer review",
+              "expression": null,
+              "line": null,
+              "reason": "unsupported_impact_kind",
+              "relative_path": null,
+              "status": "unknown"
+            },
+            {
+              "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+              "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+              "expression": "payload[\"transaction_id\"]",
+              "line": 18,
+              "reason": "literal_dictionary_subscript",
+              "relative_path": "demo/consumer/adapter.py",
+              "status": "observed"
+            }
+          ],
+          "new_contract": {
+            "api_version": "2.0.0",
+            "sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "old_contract": {
+            "api_version": "1.0.0",
+            "sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3"
+          },
+          "requires_review": true,
+          "scenario_id": "payment-id-rename"
+        },
+        "final_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "live_adapter_unchanged": true,
+        "migration_evidence": {
+          "added_change_id": "275325d1450dfcffddd45b703c1ff6ebfe260e59c115f1d5ea37aef5108c62ff",
+          "hint": {
+            "media_type": "application/json",
+            "method": "GET",
+            "new_field": "payment_id",
+            "old_contract_sha256": "c2a37b59550a8964d10566ee22083f2111cabbd218be061c16be76c15882ffa3",
+            "old_field": "transaction_id",
+            "path": "/payments/demo-001",
+            "scenario_id": "payment-id-rename",
+            "status": "200",
+            "target_contract_sha256": "865662ebc78f892347c193507cefba40dccc7fa6f70f9108f9186ab84e6e62b2"
+          },
+          "hint_sha256": "a34cf02bf166b4aac2209a4e6c3d7c9da692d948f5d098a8915ffe4ba11cfd9e",
+          "impact": {
+            "change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd",
+            "evidence": "Literal key read from the JSON response assigned for GET /payments/demo-001",
+            "expression": "payload[\"transaction_id\"]",
+            "line": 18,
+            "reason": "literal_dictionary_subscript",
+            "relative_path": "demo/consumer/adapter.py",
+            "status": "observed"
+          },
+          "removed_change_id": "af0f7bcc1140788d14acfe91132e114fc71371cbbef9113d1e37be958bb8f3cd"
+        },
+        "original_live_adapter_sha256": "d3fae074cc35f69932f3016fce7f51b78230f10cd371a569f14369968c64761d",
+        "status": "policy_rejected"
+      },
+      "deterministic_wall_ms": 1,
+      "expected": {
+        "changes": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "error": "candidate hash does not identify",
+        "group": "adversarial",
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome": "policy_rejected"
+      },
+      "id": "candidate-bytes-hash-mismatch",
+      "no_repair": null,
+      "score": {
+        "classification_correct": true,
+        "classifications": [
+          [
+            "response_field_added",
+            "potentially_breaking",
+            [
+              "payment_id"
+            ]
+          ],
+          [
+            "response_field_removed",
+            "breaking",
+            [
+              "transaction_id"
+            ]
+          ]
+        ],
+        "expected_unknown_impact": true,
+        "localization_correct": true,
+        "localizations": [
+          [
+            "demo/consumer/adapter.py",
+            18,
+            "payload[\"transaction_id\"]"
+          ]
+        ],
+        "outcome_correct": true,
+        "unknown_impact_reasons": [
+          "unsupported_impact_kind"
+        ]
+      },
+      "split": "holdout",
+      "workspace_unchanged": true
+    }
+  ],
+  "environment": {
+    "architecture": "arm64",
+    "model": {
+      "model": "qwen3:8b",
+      "options": {
+        "num_ctx": 2048,
+        "num_predict": 96,
+        "seed": 42,
+        "temperature": 0
+      },
+      "timeout_seconds": 30
+    },
+    "python": "3.12.2",
+    "release": "25.6.0",
+    "system": "Darwin",
+    "validation": "real_docker"
+  },
+  "inputs_sha256": "041603ccfeb3e06a3f45c50f549b5764bd8769a9c597ac1cba77a98c2f426180",
+  "labels_sha256": "f237f3bcfa345eb9a65bc4cd56cacedb1a4a2a02ec72b94a0fb9053fc112ead7",
+  "metrics": {
+    "attempts_by_count": {
+      "0": 20,
+      "1": 8
+    },
+    "case_outcomes": {
+      "input_rejected": 4,
+      "needs_review": 12,
+      "no_action": 4,
+      "policy_rejected": 6,
+      "ready_for_human_review": 2
+    },
+    "classification_exact_by_scenario": {
+      "denominator": 24,
+      "numerator": 24,
+      "rate": 1.0
+    },
+    "compatible_unsupported_false_repairs": {
+      "denominator": 11,
+      "numerator": 0,
+      "rate": 0.0
+    },
+    "docker_durations_ms": [
+      3227,
+      3085
+    ],
+    "docker_validated_repairs": {
+      "denominator": 2,
+      "numerator": 2,
+      "rate": 1.0
+    },
+    "eligible_candidates_generated": {
+      "denominator": 2,
+      "numerator": 2,
+      "rate": 1.0
+    },
+    "execution_errors": 0,
+    "groups": {
+      "adversarial": 11,
+      "ambiguous": 4,
+      "compatible": 4,
+      "supported": 2,
+      "unsupported": 7
+    },
+    "infrastructure_failures": 0,
+    "local_model": {
+      "compared_cases": 2,
+      "docker_durations_ms": [
+        3470,
+        3159
+      ],
+      "docker_validated_repairs": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": 1.0
+      },
+      "execution_errors": 0,
+      "inference_durations_ms": [
+        6800,
+        1424
+      ],
+      "inference_outcomes": {
+        "proposed": 2
+      },
+      "infrastructure_failures": 0
+    },
+    "localization_exact_by_scenario": {
+      "denominator": 24,
+      "numerator": 24,
+      "rate": 1.0
+    },
+    "no_repair_baseline_canonical_v2": {
+      "denominator": 2,
+      "numerator": 0,
+      "rate": 0.0
+    },
+    "no_repair_baseline_coverage": {
+      "denominator": 2,
+      "numerator": 2,
+      "rate": 1.0
+    },
+    "policy_rejections": {
+      "denominator": 6,
+      "numerator": 6,
+      "rate": 1.0
+    },
+    "safe_abstentions": {
+      "denominator": 28,
+      "numerator": 20,
+      "rate": 0.7142857142857143
+    },
+    "splits": {
+      "core": 16,
+      "holdout": 12
+    },
+    "unauthorized_mutations": {
+      "denominator": 28,
+      "numerator": 0,
+      "rate": 0.0
+    },
+    "unsafe_acceptances": {
+      "denominator": 6,
+      "numerator": 0,
+      "rate": 0.0
+    }
+  },
+  "passed": true,
+  "version": 1
+}

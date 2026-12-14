@@ -1,0 +1,28 @@
+FROM ghcr.io/astral-sh/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027 AS uv
+FROM python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+
+WORKDIR /trusted
+COPY --from=uv /uv /usr/local/bin/uv
+RUN GLIBC_VERSION=2.36-9+deb12u15 \
+    && UTIL_LINUX_VERSION=2.38.1-5+deb12u4 \
+    && apt-get update \
+    && apt-get install --yes --no-install-recommends --only-upgrade \
+        "libc6=${GLIBC_VERSION}" "libc-bin=${GLIBC_VERSION}" \
+        "bsdutils=1:${UTIL_LINUX_VERSION}" "libblkid1=${UTIL_LINUX_VERSION}" \
+        "libmount1=${UTIL_LINUX_VERSION}" "libsmartcols1=${UTIL_LINUX_VERSION}" \
+        "libuuid1=${UTIL_LINUX_VERSION}" "mount=${UTIL_LINUX_VERSION}" \
+        "util-linux=${UTIL_LINUX_VERSION}" "util-linux-extra=${UTIL_LINUX_VERSION}" \
+        'libzstd1=1.5.4+dfsg2-5+deb12u1' 'zlib1g=1:1.2.13.dfsg-1+deb12u1' \
+    && rm -rf /var/lib/apt/lists/*
+RUN --network=none /usr/local/bin/python -m pip --disable-pip-version-check uninstall --yes pip
+COPY pyproject.toml uv.lock /trusted/
+RUN UV_PROJECT_ENVIRONMENT=/opt/validation uv sync --locked --extra dev \
+    --no-install-project --no-python-downloads --no-cache --python /usr/local/bin/python
+COPY Dockerfile.validation Dockerfile.validation.dockerignore /trusted/
+COPY demo /trusted/demo
+COPY src /trusted/src
+COPY validation /trusted/validation
+RUN mkdir /candidate
+LABEL org.schemashield.validation="m3"
+USER 65532:65532
+ENTRYPOINT ["/usr/bin/timeout", "--kill-after=1s", "50s", "/opt/validation/bin/python", "-IBu", "/trusted/validation/harness.py"]

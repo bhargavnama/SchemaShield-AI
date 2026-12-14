@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>SchemaShield | Incident workspace</title>
+  <link rel="stylesheet" href="/dashboard/assets/dashboard.css">
+  <script src="/dashboard/assets/dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#incident-workspace">Skip to incident workspace</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span><strong>SchemaShield</strong><small>Self-Healing API Integration Agent</small></span>
+      </a>
+      <div id="workspace-toolbar" class="topbar-actions" hidden>
+        <span id="service-health" class="tag">Checking API</span>
+        <button id="refresh" type="button" class="button secondary">Refresh</button>
+      </div>
+    </div>
+  </header>
+  <main id="operator-panel" class="shell">
+    <section class="panel sign-in" aria-labelledby="operator-title">
+      <h1 id="operator-title">Operator sign-in</h1>
+      <p class="muted">Use the credential from the private file listed in the launcher terminal.</p>
+      <form id="operator-form" method="post" autocomplete="off">
+        <label for="operator-credential">Operator credential</label>
+        <input id="operator-credential" type="password" autocomplete="off" spellcheck="false" required>
+        <button id="sign-in" type="submit" class="button primary">Sign in</button>
+      </form>
+      <p id="sign-in-notice" class="notice" role="status" aria-live="polite" hidden></p>
+    </section>
+  </main>
+  <main id="incident-workspace" class="shell" hidden>
+    <div class="intro">
+      <div>
+        <h1>Incident workspace</h1>
+        <p>Trace provider changes, review a repair, and verify the integration.</p>
+      </div>
+      <span id="workspace-kind" class="workspace-kind"></span>
+    </div>
+    <div class="metrics" aria-label="Workspace overview">
+      <section class="metric"><h2>Synthetic scenarios</h2><strong id="scenario-count">—</strong><span id="provider-label">Checking repair provider</span></section>
+      <section class="metric"><h2>Incidents</h2><strong id="incident-count">—</strong><span id="incident-breakdown">Loading incident states</span></section>
+      <section class="metric"><h2>Validation attempts</h2><strong id="attempt-count">—</strong><span id="attempt-budget">Loading attempt budget</span></section>
+      <section class="metric"><h2>Selected validation</h2><strong id="validation-metric">—</strong><span id="validation-note">Select an incident</span></section>
+    </div>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <div class="workspace">
+      <aside class="rail" aria-label="Incident controls">
+        <section class="panel side-panel">
+          <h2>New incident</h2>
+          <form id="create-form">
+            <label for="scenario">Provider scenario</label>
+            <select id="scenario" required disabled><option value="">Loading scenarios…</option></select>
+            <p id="scenario-description" class="muted" hidden></p>
+            <button id="create" class="button primary" type="submit" disabled>Create incident</button>
+          </form>
+        </section>
+        <section id="baseline-panel" class="panel side-panel" hidden>
+          <h2>Original integration</h2>
+          <p class="muted">Check the unchanged adapter against both providers in Docker.</p>
+          <button id="baseline" class="button secondary" type="button">Check baseline</button>
+          <div id="baseline-result" class="baseline-result"></div>
+        </section>
+        <section class="panel side-panel incident-panel">
+          <div class="panel-title"><h2>Incidents</h2><span id="list-count" class="count"></span></div>
+          <p id="list-message" class="muted">Loading incidents…</p>
+          <ul id="incident-list" class="incidents" aria-label="Incident history"></ul>
+          <div id="incident-pages" aria-label="Incident pages"></div>
+        </section>
+      </aside>
+
+      <div class="evidence">
+        <section id="empty" class="panel empty">
+          <span class="empty-mark" aria-hidden="true">↳</span>
+          <h2 id="empty-title">Loading workspace</h2>
+          <p id="empty-description" class="muted">Getting incident data from the local API.</p>
+        </section>
+        <article id="incident" aria-label="Selected incident" hidden>
+          <section class="panel summary">
+            <div class="summary-head">
+              <div><h2 id="incident-title"></h2><code id="incident-id" class="muted"></code></div>
+              <div class="summary-status"><span id="incident-state" class="tag"></span><span id="incident-version" class="version"></span></div>
+            </div>
+            <div id="flow" class="flow" aria-label="Incident workflow"></div>
+            <div class="summary-controls">
+              <p id="next-action" class="muted"></p>
+              <div id="actions" class="action-list"></div>
+            </div>
+          </section>
+          <nav class="section-nav" aria-label="Incident evidence">
+            <a href="#contracts-panel">Contracts</a>
+            <a href="#impact-panel">AST impact</a>
+            <a href="#candidate-panel">Candidate</a>
+            <a href="#validation-panel">Validation</a>
+            <a href="#mutations-panel">Application</a>
+            <a href="#audit-panel">Audit</a>
+          </nav>
+          <div class="evidence-pair">
+            <section id="contracts-panel" class="panel content-panel">
+              <div class="panel-title"><h2>Contract comparison</h2><span id="change-count" class="count"></span></div>
+              <div id="contracts"></div>
+            </section>
+            <section id="impact-panel" class="panel content-panel">
+              <div class="panel-title"><h2>AST impact</h2><span id="impact-count" class="count"></span></div>
+              <div id="impact"></div>
+            </section>
+          </div>
+          <section id="candidate-panel" class="panel content-panel"><h2>Repair candidates</h2><div id="candidates"></div></section>
+          <section id="validation-panel" class="panel content-panel"><h2>Docker validation</h2><div id="validation"></div></section>
+          <section id="mutations-panel" class="panel content-panel"><h2>Application and rollback</h2><div id="mutations"></div></section>
+          <section id="audit-panel" class="panel content-panel"><div class="panel-title"><h2>Audit timeline</h2><span id="audit-count" class="count"></span></div><div id="audit"></div><div id="audit-pages" aria-label="Audit pages"></div></section>
+        </article>
+      </div>
+    </div>
+  </main>
+  <dialog id="confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-description">
+    <h2 id="confirmation-title">Confirm action</h2>
+    <p id="confirmation-description"></p>
+    <code id="confirmation-hash" class="hash"></code>
+    <div class="dialog-actions">
+      <button id="cancel-action" class="button secondary" type="button" autofocus>Cancel</button>
+      <button id="confirm-action" class="button primary" type="button">Confirm</button>
+    </div>
+  </dialog>
+  <noscript><p class="noscript">Enable JavaScript to operate the local dashboard.</p></noscript>
+</body>
+</html>
